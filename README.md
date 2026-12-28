@@ -1,94 +1,528 @@
-# 幽林秘境 · Primal Woods
+<div align="center">
 
-> 一个可自由探索的沉浸式 3D 原始森林生态世界 —— **Three.js + TypeScript + Vite + WebGL2 + GLSL**
->
-> 本版本完成了第二阶段专项优化：**水体穿模修复（Water Boundary System）+ Forest Streaming 动态加载 + 三级 LOD + 雾系统 + 渲染/CPU 性能优化 + Performance HUD + 自动性能测试**。
+# 🌲 PRIMAL WOODS
 
-清晨的薄雾沿着河谷漫上来，阳光穿过千年古树的枝桠，落在蜿蜒的溪水上。整片森林完全由程序化生成：没有外部模型与贴图文件，所有树木、叶片、岩石、地形、水流与天空都在浏览器中实时构建。
+### DeepSeek-V4.1-Flash-1214 · 3D Capability Test
 
-![清晨启动界面](docs/previews/01-start-dawn.png)
+**From Code to a Living World.**
 
-| 清晨 · 草甸与 HUD | 清晨 · 河谷（平面反射 + 地形交线边界） |
+*Exploring the 3D World-Building Capabilities of DeepSeek-V4.1-Flash-1214.*
+
+> A procedural 3D forest ecosystem built to explore the 3D world-building, coding and visual engineering capabilities of DeepSeek-V4.1-Flash-1214.
+
+一个用于测试 **DeepSeek-V4.1-Flash-1214** 3D 开发能力的实验项目。<br>
+从一片草地开始，逐步构建完整的原始森林生态世界，涵盖程序化地形、植被生成、动态水体、风场模拟、天气系统、空间音频和实时渲染优化。
+
+[![Model: DeepSeek-V4.1-Flash-1214](https://img.shields.io/badge/Model-DeepSeek--V4.1--Flash--1214-1f5c44?style=flat-square)](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214)
+[![Project: Primal Woods](https://img.shields.io/badge/Project-Primal%20Woods-2f6f5e?style=flat-square)](https://github.com/violet-evergarden/forest)
+[![Engine: Three.js](https://img.shields.io/badge/Engine-Three.js-3b7a68?style=flat-square)](https://threejs.org/)
+[![Language: TypeScript](https://img.shields.io/badge/Language-TypeScript-4b8f7a?style=flat-square)](https://www.typescriptlang.org/)
+![Rendering: WebGL2 / GLSL](https://img.shields.io/badge/Rendering-WebGL2%20%2F%20GLSL-5c9e8a?style=flat-square)
+![Build: Vite / pnpm](https://img.shields.io/badge/Build-Vite%20%2F%20pnpm-6eae9a?style=flat-square)
+
+[**Live Demo**](https://violet-evergarden.github.io/forest/) · [**GitHub Repository**](https://github.com/violet-evergarden/forest) · [**Model on Hugging Face**](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214)
+
+![Primal Woods — 清晨启动界面](docs/previews/01-start-dawn.png)
+
+</div>
+
+<p align="center">
+<a href="#about-this-experiment">About</a> ·
+<a href="#live-demo">Live Demo</a> ·
+<a href="#gallery">Gallery</a> ·
+<a href="#core-capabilities">Capabilities</a> ·
+<a href="#seven-biomes">Biomes</a> ·
+<a href="#technical-architecture">Architecture</a> ·
+<a href="#performance-engineering">Performance</a> ·
+<a href="#quick-start">Quick Start</a> ·
+<a href="#controls">Controls</a> ·
+<a href="#roadmap">Roadmap</a> ·
+<a href="#about-and-credits">Credits</a>
+</p>
+
+## About This Experiment
+
+> **From Code to a Living World.** — Exploring the 3D World-Building Capabilities of DeepSeek-V4.1-Flash-1214.
+
+This project explores how far **DeepSeek-V4.1-Flash-1214** can go in building a complete interactive 3D environment.
+
+**测试范围 / Test Scope**
+
+1. Procedural 3D World Generation
+2. Terrain and Ecosystem Construction
+3. Three.js Scene Architecture
+4. GLSL Shader Development
+5. Dynamic Water and Vegetation
+6. Environmental Audio and Weather
+7. LOD and Runtime Optimization
+8. Iterative Debugging and Visual Refinement
+
+**测试目的**：不是单纯测试模型能否生成一个 Three.js 页面，而是通过持续迭代，让模型参与复杂 3D 场景的构建、问题诊断、视觉优化和性能调优。
+
+**实际开发方式**：项目由人类作者设定阶段任务、验收标准与性能约束（例如「未经实测，不允许宣称达到 50 FPS」），DeepSeek-V4.1-Flash-1214 在 AI 编程环境中完成架构设计、Three.js / GLSL 实现、重构、测试脚本编写与问题定位，并通过多智能体协作并行推进各子系统。每个阶段都经过真实构建、`scripts/smoke.mjs` 自动化冒烟测试、逐场景截图与像素差分、`scripts/perf-test.mjs` 性能实测；所有性能数字均来自本机真实运行并记录于 `docs/perf-results.json`。
+
+本项目**不是官方 Benchmark**，也不声称模型在无人工干预下独立完成全部工作；未实测的项目（Retina / 高 DPR、其他浏览器与 GPU、音频听感等）在文中均标注为**待测**或已知限制。
+
+## Live Demo
+
+**在线体验 → [https://violet-evergarden.github.io/forest/](https://violet-evergarden.github.io/forest/)**
+
+已验证在线可访问（2026-12-28 检查：GitHub Pages 页面与 JS / CSS 资源均返回 HTTP 200，使用相对资源路径）。点击「进入森林」后即可用键鼠探索；桌面浏览器需支持 **WebGL2**，首次加载约 4–8 秒。
+
+| Entry | Link | Notes |
+| --- | --- | --- |
+| **Live Demo** | [https://violet-evergarden.github.io/forest/](https://violet-evergarden.github.io/forest/) | GitHub Pages 在线运行，无需安装 |
+| **GitHub Repository** | [https://github.com/violet-evergarden/forest](https://github.com/violet-evergarden/forest) | 源码、Issue 与 Actions 部署工作流 |
+| **Source Code** | [https://github.com/violet-evergarden/forest/tree/main/src](https://github.com/violet-evergarden/forest/tree/main/src) | `src/` 下的 TypeScript / GLSL 源码 |
+
+## Gallery
+
+以下画面全部来自项目实际运行截图（1440×900，DPR 1，Headless Chrome + ANGLE Metal），存放于 `docs/previews/`。
+
+### A. Forest World
+
+| | |
+| :---: | :---: |
+| ![清晨草甸与树林](docs/previews/02-hud-meadow.png) | ![正午原始丛林](docs/previews/06-jungle-noon.png) |
+| **清晨草甸 · Sunlit Meadow**<br>出生点的开阔草地、成片野花与秋色橡树、枫树；HUD 显示当前区域、天气胶囊、罗盘与小地图。 | **正午丛林 · Primeval Jungle**<br>芭蕉、翠竹、藤蔓、板根与巨型蕨类交叠的潮湿低地，树冠透光与林间薄雾同时生效。 |
+| ![古树圣地](docs/previews/05-ancient-grove.png) | ![黄昏幽深密林](docs/previews/07-deep-forest-dusk.png) |
+| **古树圣地 · Elder Grove**<br>约 50 米高的程序化古树：板根、贴地巨根、树洞与垂藤；近景是芭蕉大叶与林下野花。 | **黄昏密林 · Deep Woods**<br>针阔混交密林、蕨类、苔藓、枯立木与树桩；紫粉暮色中萤火虫开始出现。 |
+
+### B. Water Ecosystem
+
+| | |
+| :---: | :---: |
+| ![清晨蜿蜒河谷](docs/previews/03-river-dawn.png) | ![飞瀑深潭](docs/previews/04-waterfall-pool.png) |
+| **清晨河谷 · Winding River**<br>河面宽度由地形与水边线扫描决定，倒映森林与远山；前景香蒲、芦苇与睡莲贴合岸线。 | **飞瀑深潭 · Cascade Pool**<br>约 24 米落差的 3 层水帘沿崖面自动贴合，落点白沫、水雾与彩虹；潭面使用 HDR 平面反射。 |
+| ![晴日河面反射](docs/previews/10-weather-sunny-river.png)<br>**晴日河面 · Reflection & Refraction**<br>晴朗天气下的河面反射、折射、浅滩白沫与焦散；水面与河床卵石、岸边植物的关系清晰可见。 | **Water Boundary System**<br><br>启动时沿地形高度场扫描水陆交界，生成 128 段水潭边界表与下折裙边；河道着色器裁掉落进水潭的片元。<br><br>每次启动自动执行 5 项边界审计，当前 **0 处穿模 / 悬空**。 |
+
+### C. Dynamic Environment
+
+| | |
+| :---: | :---: |
+| ![微风中的草地](docs/previews/14-grass-breeze.png) | ![阵风扫过草地](docs/previews/15-grass-gust.png) |
+| **微风草地 · Breeze**<br>每片草拥有独立的相位、频率、幅度与初始倾斜；近景叠加双频摆动与局地阵风，根部固定、草尖柔软弯曲。 | **阵风过境 · Gust**<br>阵风前沿自远及近依次扫过，草叶沿悬臂剖面伏低，过境后以各自节奏阻尼回摆。 |
+| ![多云草甸](docs/previews/11-weather-cloudy-meadow.png) | ![轻雾水潭](docs/previews/12-weather-fog-pool.png) |
+| **多云 · Cloudy**<br>云量上升、天空偏灰蓝，光斑与阴影随风变化，草甸与树林保持通透。 | **轻雾 · Fog**<br>雾密度升高、地平线泛白；瀑布水雾在雾中更浓，潭面反射与远山逐渐柔化。 |
+| ![小雨水潭](docs/previews/13-weather-rain-pool.png)<br>**小雨 · Rain**<br>1400 条顶点着色器雨丝、水面雨滴涟漪、湿润变暗的地表与调整后的天空散射同时出现。 | **One State, One World**<br><br>同一份 `EnvironmentState` 驱动风、云、雨、雾、湿度、水面、植被、粒子与音频：<br><br>风力增强 → 草浪 / 树冠 / 落叶 / 水纹 / 风声同步增强；<br>下雨 → 雨丝 / 涟漪 / 湿润地表 / 雨声同步出现。 |
+
+### D. Technical Showcase
+
+| | |
+| :---: | :---: |
+| ![Water Debug Mode](docs/previews/08-water-debug.png) | ![Performance HUD](docs/previews/09-performance-hud.png) |
+| **Water Debug Mode**<br>按 `G` 或 `?debug=water` 开启：黄色水体网格、青色边界、绿色法线、品红瀑布流向与左下角审计面板（0 穿模）。 | **Performance HUD**<br>按 `F` 或 `?perf=1` 开启：FPS、帧时间、CPU / GPU 分通道、Draw Calls、Chunk / LOD、粒子与内存估算。 |
+
+**LOD 与动态加载**没有单独的静态截图：上图右侧 Performance HUD 中的可见 / 已加载 Chunk（25 / 30）、LOD 对象与区块统计即为其运行时状态；阈值与预算见 [Forest Streaming and LOD](#forest-streaming-and-lod)。
+
+## Core Capabilities
+
+### World Generation
+
+- **Procedural Terrain** — 216×216 高度网格（约 9.4 万三角形），由 fbm / 山脊噪声与 `heightfield.ts` 雕刻出山谷、丘陵、河床、水潭、瀑布高原与环形山脉。
+- **Seven Biome Regions** — 7 个生态区以高斯权重 + 噪声平滑过渡、没有硬边界；HUD 随位置实时识别区域并提示新发现。
+- **Forest Vegetation** — 1020 棵树（松 / 杉 / 橡 / 枫共 8 种树形与多套秋色）、约 4.4 万草丛、4080 株野花、1600 株蕨类、520 灌木、863 芦苇香蒲、300 芭蕉、223 竹，全部程序化生成。
+- **Ancient Trees** — 约 50 米高的独立古树模型：盘根巨根、板根褶皱、树洞、约 300 张大型叶簇卡片与垂挂藤帘。
+- **Natural Caves** — 西北岩石山谷中的巨石拱门岩洞，包含钟乳石、暗部光照、岩缝与碰撞体。
+
+### Water Simulation
+
+- **Dynamic River** — 约 458 米长的 Catmull-Rom 河道，水面宽度与河床由地形雕刻决定，浅滩急流、深水弯道与流向变化在着色器中完成。
+- **Water Boundary System** — 启动时扫描地形-水面交线生成水边线、128 段水潭边界表与下折裙边，河道着色器裁掉与水潭重叠的片元，水陆交界由地形与水面自然相交形成。
+- **Waterfall Simulation** — 约 24 米落差的 3 层水帘沿崖面自动贴合，120 个水雾团、240 个水花粒子与彩虹随距离 / 天气 / 接近度显隐。
+- **Reflection and Refraction** — 640×360 HDR 平面反射按需重绘（每 2 帧、仅近水且位于视野前方时），折射、深度吸收与风纹、雨滴涟漪、岩石绕流在共享水面着色器中完成。
+- **Foam and Caustics** — 浅滩白沫、落点白沫、岩石环泡沫与尾流、近岸焦散由 256² 噪声贴图与 512² 绕流图驱动。
+
+### Environmental Simulation
+
+- **3D Wind Field** — 基础风 + 双行进波（主风向与偏转 37° 波）+ 最多 3 条传播中的局地阵风前沿 + 区域风纹理，写入共享 uniform 驱动全场景。
+- **Grass Animation** — 每片草 / 叶携带 `aGust` / `aFlex` 独立参数，在顶点着色器中完成悬臂式弯曲、双频摆动、阵风伏低、草尖细颤与阻尼回摆。
+- **Tree Sway** — 乔木、针叶、藤蔓、芭蕉、竹按刚度分级做主干、侧枝、叶尖的多频摆动；阔叶保留逆光透光与冠层内部明暗。
+- **Dynamic Weather** — 晴 / 多云 / 轻雾 / 小雨自动调度与 7.5–13.5s 平滑过渡，联动雨丝、湿度、天空、雾、光照、水雾与音频。
+- **Environmental Audio** — 纯程序化 WebAudio 分层引擎：风与树叶底噪、14 种鸟鸣、昆虫、随机事件、3 层瀑布 + 10 段河流 3D Panner、地形遮挡与 6 类地表脚步。
+
+### Rendering & Performance
+
+- **Chunk Streaming** — 64m × 64m 共 64 个 Chunk；收集器懒烘焙合并，每帧构建预算 2.4ms / 最多 3 个任务，重任务后限 1 个。
+- **Three-Level LOD** — LOD0 ≤ 42m、LOD1 ≤ 108m、LOD2 ≤ 195m 预加载，带迟滞与 0.32s 抖动交叉淡化；LOD2 使用 4×2 HalfFloat Impostor 图集。
+- **Frustum Culling** — 以 Chunk 包围球做视锥与朝向判定，背后 Chunk 不预加载 / 不构建 LOD2，超出保留距离自动释放。
+- **GPU Instancing** — 雨丝、水雾、水花、光柱、萤火虫、花粉、蝴蝶、鸟群、落叶与 2220 颗卵石使用 InstancedBufferGeometry / InstancedMesh。
+- **Performance HUD** — `F` 键或 `?perf=1` 实时显示 FPS、帧时间、CPU / GPU 分通道耗时、Draw Calls、三角形、Chunk / LOD、粒子与内存估算。
+
+## Seven Biomes
+
+整片森林约 520 × 520 米，可活动半径约 214 米；各区域之间通过权重高斯 + 噪声自然过渡。HUD 左上角随位置实时显示当前区域，第一次进入新区域时弹出「新发现」提示。
+
+| # | Biome | 区域 | 位置（世界坐标） | 生态特征 | 预览 |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Meadow | 外围草甸 Sunlit Meadow | 出生点 `(38, 144)` 一带 | 开阔草地、成片野花、稀疏橡树 / 枫树、蝴蝶与飘落秋叶；河流从西北蜿蜒而来 | [02](docs/previews/02-hud-meadow.png) |
+| 2 | Deep Forest | 幽深密林 Deep Woods | 东北 `(66, -62)` 附近 | 高密度松树、杉树与阔叶树，厚苔藓、蕨类、倒木、树桩、枯立木；萤火虫主要栖息地 | [07](docs/previews/07-deep-forest-dusk.png) |
+| 3 | River Valley | 蜿蜒河谷 Winding River | 自水潭 `(-40, -103)` 向东南贯穿全图 | 宽度随地形变化的水面、浅滩急流白沫、深水弯道、岸边芦苇香蒲、倒映林木的流动水面 | [03](docs/previews/03-river-dawn.png) |
+| 4 | Waterfall Sanctuary | 飞瀑深潭 Cascade Pool | 北部 `(-42, -116)` / 崖壁 `z ≈ -151` | 约 24 米落差主水帘 + 两条副水帘、岩壁、天然水潭、睡莲与荷花、水雾、水花与彩虹 | [04](docs/previews/04-waterfall-pool.png) |
+| 5 | Tropical Jungle | 原始丛林 Primeval Jungle | 东部 `(112, 34)` 附近 | 芭蕉 / 大叶植物、翠竹、缠绕藤蔓与垂挂藤帘、板根、巨型蕨类与丰富的林下层次 | [06](docs/previews/06-jungle-noon.png) |
+| 6 | Ancient Tree Sanctuary | 古树圣地 Elder Grove | 西部 `(-102, 30)` | 约 50 米高巨型古树：板根、贴地巨根、朝向草甸的树洞、垂藤与垂叶；周围厚落叶层与野花 | [05](docs/previews/05-ancient-grove.png) |
+| 7 | Rocky Valley | 岩石山谷 Rocky Valley | 西北 `(-118, -45)` 一带 | 起伏山丘、山脊、巨石露头、天然岩洞（巨石拱门 + 钟乳石）、岩缝与苔藓 | 暂无独立预览图 |
+
+**推荐探索路线**：草甸 → 沿河向西北 → 古树圣地 → 岩石山谷与岩洞 → 飞瀑深潭 → 瀑布顶端高原溪流或东侧原始丛林 → 穿过竹林回到草甸。
+
+## Technical Architecture
+
+### Tech Stack
+
+| Layer | Technology |
 | --- | --- |
-| ![HUD](docs/previews/02-hud-meadow.png) | ![河谷](docs/previews/03-river-dawn.png) |
-| **飞瀑深潭 · 水帘贴壁 / 落点入潭 / 水雾 / 彩虹** | **古树圣地 · 树洞与盘绕巨根** |
-| ![瀑布](docs/previews/04-waterfall-pool.png) | ![古树](docs/previews/05-ancient-grove.png) |
-| **正午 · 原始丛林** | **黄昏 · 幽深密林** |
-| ![丛林](docs/previews/06-jungle-noon.png) | ![密林黄昏](docs/previews/07-deep-forest-dusk.png) |
-| **Water Debug Mode（G 键 / `?debug=water`）** | **Performance HUD（F 键 / `?perf=1`）** |
-| ![Water Debug](docs/previews/08-water-debug.png) | ![Performance HUD](docs/previews/09-performance-hud.png) |
-| **天气 · 晴朗（河面反射与风纹）** | **天气 · 多云（草甸与阴云）** |
-| ![Sunny](docs/previews/10-weather-sunny-river.png) | ![Cloudy](docs/previews/11-weather-cloudy-meadow.png) |
-| **天气 · 轻雾（水潭与远山）** | **天气 · 小雨（雨丝 / 雨滴涟漪 / 水雾）** |
-| ![Fog](docs/previews/12-weather-fog-pool.png) | ![Rain](docs/previews/13-weather-rain-pool.png) |
-| **草地风场 · 微风近景（草尖柔软、根部固定）** | **草地风场 · 阵风扫过（草叶伏低、随风浪依次弯曲）** |
-| ![Grass Breeze](docs/previews/14-grass-breeze.png) | ![Grass Gust](docs/previews/15-grass-gust.png) |
+| 3D Engine | Three.js 0.188（WebGL2、WebGLRenderTarget、PMREMGenerator、InstancedMesh） |
+| Language | TypeScript 5（严格模式） |
+| Rendering | WebGL2（HalfFloat HDR 渲染目标、DepthTexture） |
+| Shader | GLSL（风场、水面、瀑布、天空、Impostor、雨丝与粒子） |
+| Build Tool | Vite 6 |
+| Package Manager | pnpm |
+| Deployment | GitHub Pages（GitHub Actions） |
 
-> **沉浸感 2.0** 在原有森林世界之上加入了统一风场（草地 / 树木 / 水面 / 雨丝联动）、玩家推草与涉水涟漪、水体质感升级、天气系统（晴 / 多云 / 轻雾 / 小雨）、分层 3D 空间音频（区域鸟种 / 昆虫 / 随机自然事件 / 六类地表脚步 / 瀑布与河流遮挡）以及 Performance HUD 的环境状态显示 —— 详见第六节。
+### Source Modules
 
----
+| Module | Key files | 职责 |
+| --- | --- | --- |
+| **World Generation** | `src/world/config.ts`, `heightfield.ts`, `terrain.ts`, `rocks.ts`, `sky.ts`, `src/core/noise.ts` | 世界尺度与生态权重、高度场与水系雕刻、地形网格与烘焙材质、岩石 / 岩洞 / 崖壁、天空 CubeMap 烘焙 |
+| **Vegetation System** | `src/vegetation/forest.ts`, `trees.ts`, `ancient.ts`, `undergrowth.ts`, `vines.ts`, `materials.ts`, `geometry.ts`, `textures.ts`, `instancer.ts` | 树种 / 古树 / 草丛 / 花 / 蕨 / 灌木 / 藤蔓几何与贴图、风场材质注入、Chunk 收集器适配 |
+| **Water System** | `src/world/waterBounds.ts`, `water.ts`, `waterfall.ts`, `waterTex.ts` | 岸线扫描与边界表、水域网格与共享水面着色器、水帘 / 水雾 / 水花 / 彩虹、噪声贴图、启动审计 |
+| **Environment Controller** | `src/world/environment.ts`, `envUniforms.ts`, `src/effects/weatherFx.ts` | 风场 / 天气 / 局地阵风 / 玩家交互状态计算，写入共享 uniform；雨丝粒子 |
+| **Audio Engine** | `src/audio/audio.ts`, `ground.ts` | 分层环境声、3D Panner、地形遮挡、天气雨声、六类地表脚步 |
+| **Streaming & LOD** | `src/world/streaming.ts`, `impostor.ts` | 64m Chunk 收集与懒烘焙、三级 LOD、构建预算与资源释放、Impostor 图集 |
+| **Rendering Pipeline** | `src/core/pipeline.ts`, `src/effects/atmosphere.ts`, `src/main.ts` | HDR 多通道管线、按需反射 / 阴影、色调映射与后处理、GPU 计时、主循环 |
+| **Player & UI** | `src/player/player.ts`, `colliders.ts`, `src/ui/hud.ts` | 第一人称控制、空间哈希碰撞、HUD / 小地图 / Performance HUD |
 
-## 一、快速开始
+<details>
+<summary><strong>Directory tree &amp; key files</strong></summary>
 
-环境要求：Node.js ≥ 18、pnpm（推荐 pnpm 10+），桌面浏览器需支持 **WebGL2**（Chrome / Edge / Firefox / Safari 新版本）。
+```text
+.
+├── index.html                  # 启动 / 暂停界面、HUD、Performance HUD、探索指南
+├── src
+│   ├── main.ts                 # 启动流程、主循环、输入、调试接口
+│   ├── style.css
+│   ├── core
+│   │   ├── noise.ts            # 确定性随机、值噪声、fbm、山脊噪声
+│   │   └── pipeline.ts         # HDR 管线、按需反射 / 阴影、GPU 计时
+│   ├── world
+│   │   ├── config.ts           # 世界尺度、生态权重、河流 / 水潭 / 瀑布参数
+│   │   ├── heightfield.ts      # 高度场与水系雕刻
+│   │   ├── terrain.ts          # 地形网格与烘焙材质
+│   │   ├── envUniforms.ts      # 共享环境 uniform 与 3D 风场 GLSL
+│   │   ├── environment.ts      # EnvironmentController（风 / 天气 / 局地阵风 / 玩家交互）
+│   │   ├── sky.ts              # 天空 CubeMap、PMREM、时段预设、天气叠加
+│   │   ├── waterBounds.ts      # 岸线扫描、水潭边界表、穿模审计
+│   │   ├── waterTex.ts         # 水体噪声贴图
+│   │   ├── water.ts            # 水域网格、水面着色器、Water Debug Mode、audit()
+│   │   ├── waterfall.ts        # 贴壁水帘、水雾 / 水花 / 彩虹、瀑布审计
+│   │   ├── impostor.ts         # LOD2 Impostor 图集
+│   │   ├── streaming.ts        # Forest Streaming System 与三级 LOD
+│   │   └── rocks.ts            # 岩石、崖壁、洞穴、卵石
+│   ├── vegetation
+│   │   ├── textures.ts / geometry.ts / materials.ts
+│   │   ├── trees.ts / ancient.ts / forest.ts / undergrowth.ts / instancer.ts / vines.ts
+│   ├── effects
+│   │   ├── atmosphere.ts       # 光柱、萤火虫、花粉、蝴蝶、鸟群、落叶
+│   │   └── weatherFx.ts        # 雨丝粒子（1400 实例，1 draw call）
+│   ├── player
+│   │   ├── player.ts           # 第一人称控制
+│   │   └── colliders.ts        # 空间哈希碰撞
+│   ├── audio
+│   │   ├── audio.ts            # 分层 / 3D 空间化环境音频引擎
+│   │   └── ground.ts           # 六类地表分类（脚步音色）
+│   └── ui/hud.ts               # HUD、小地图、Performance HUD
+├── scripts
+│   ├── smoke.mjs               # 端到端冒烟测试（33 项）
+│   └── perf-test.mjs           # 自动性能测试（9 场景）
+├── docs
+│   ├── previews/               # 预览图 01–15
+│   ├── perf-baseline.json      # 优化前基线实测
+│   └── perf-results.json       # 最终性能实测
+├── public/.nojekyll            # GitHub Pages 关闭 Jekyll
+├── .github/workflows/deploy.yml
+├── pnpm-workspace.yaml
+├── vite.config.ts / tsconfig.json / package.json
+└── README.md
+```
+
+</details>
+
+### Rendering Pipeline
+
+所有渲染工作在**线性 HDR**（HalfFloat 渲染目标）中完成，`src/core/pipeline.ts` 按 5 个阶段组织：
+
+1. **平面反射（按需）** — 镜像相机 + 斜裁剪近平面只渲染 Layer 0 到 640×360 的 `reflectionRT`（`?quality=low` 为 448×252）；仅靠近水体且水体位于视野前方时启用，镜头移动 / 转动时每 2 帧刷新一次，静止时复用已有反射贴图。
+2. **不透明主通道** — Layer 0（地形、天空、LOD0 / LOD1 树木、岩石、古树、崖壁）+ Layer 2（LOD2 Impostor、林下 LOD1 大植物等远景层）渲染到 `sceneRT`（颜色 + DepthTexture）；阴影贴图（1024² PCF，±48m）仅在相机移动 > 4.2m、切换时段或 12 秒兜底时重绘。
+3. **背景 + 深度重建** — 全屏通道采样 `sceneRT` 的颜色与深度并写入 `beautyRT`，用 `gl_FragDepth` 把不透明深度带入透明通道（材质必须保持 `depthTest: true` + `AlwaysDepth` + `depthWrite: true`）。
+4. **水体与透明特效通道（Layer 1）** — 河流、水潭、溪流、瀑布水帘、水雾、水花、彩虹、光柱、萤火虫、花粉等叠加进 `beautyRT`，复用不透明深度做遮挡；调试模式额外渲染 Layer 3。
+5. **最终合成** — 6 步径向神光（仅太阳位于屏幕范围内时执行）→ 4 邻域 HDR FXAA-lite → ACES 色调映射 → 饱和度 / 冷暖分离调色 → 暗角 → 颗粒 → sRGB 输出。
+
+**光照与氛围**：三时段预设（清晨 / 正午 / 黄昏）在约 1.6 秒内平滑插值；启动时把程序化天空渲染为 512² HalfFloat CubeMap（三套预设）并经 `PMREMGenerator` 生成环境贴图，运行时穹顶只需一次 `textureCube` 采样（opaque 通道天空成本约 6ms → 1ms）。`FogExp2` 指数雾与所有材质、水面、瀑布、粒子接入同一雾参数；约 80 道世界空间光柱沿太阳方向重定向。GPU 计时通过 `EXT_disjoint_timer_query_webgl2` 采集每通道耗时 EMA。
+
+### Water Boundary System
+
+项目中最大的一次「问题诊断 → 系统化修复」：不再用固定宽度的河道条带与固定半径的水潭圆盘，而是让水面网格严格服从地形高度场。
+
+- **岸线扫描**：`findShoreSpan()` 沿任意横截面从中心向两侧扫描 `heightAt()`，返回地形与水面相交的左右水边线；河流 / 溪流水面宽度与水潭半径全部由此求得。水潭用 128 段极角查找表 `POOL_RIM[θ]`（打包为 129×1 浮点纹理 `pool-rim-table`）描述边界。
+- **互补拼接与裙边**：水潭覆盖 `r < POOL_RIM(θ)`；河道从 `t = 0` 生成，片元着色器 `uClipPool` 裁掉落入水潭内部的片元，绘制顺序固定（水潭 9 → 河道 10）。所有水体最外圈为比水面低 7cm 的下折裙边，顶点压在地形内，可见水陆交界由地形与水面自然相交形成。
+- **地形配合**：`carvePool` 过渡带不再向下拉扯高出水面的崖壁 / 台地；`carveRiver` 从 `t = 0` 平滑切入；`carvePlateauStream` 抬升最低堤岸并以 `cliffLineZ(x)` 收束为溢流缺口；瀑布水帘用 7 步二分沿 `cliffFrontZ(x, y)` 贴合崖面。
+- **管线深度修复**：`beautyRT` 深度重建材质必须使用 `depthTest: true` + `AlwaysDepth` + `depthWrite: true`，否则 WebGL 在关闭深度测试时不会写入深度缓冲，effects 通道的水体 / 粒子遮挡会全部失效。
+
+启动时 `water.audit()` 与 `waterfall.audit()` 自动执行并打印 `[WaterBoundary]` 日志，可通过 `__forest.getWaterAudit()` 查看：
+
+| Check | 判定规则 | 当前结果 |
+| --- | --- | --- |
+| `water-over-land` | 水面内部顶点（`aShore > 0.3`）处地形高于水面超过 0.12m | 0 |
+| `edge-floating` | 边界裙边顶点处地形低于裙边超过 0.06m | 0 |
+| `edge-buried` | 裙边埋入地形超过 0.85m | 0 |
+| `sheet-in-rock` | 水帘顶点处地形高于该点 0.35m 以上 | 0 |
+| `fall-outside-pool` | 水帘底部一行越出水潭范围或高于潭面 | 0 |
+
+<details>
+<summary><strong>修复前的根因记录（为什么需要 Water Boundary System）</strong></summary>
+
+- 水潭网格按固定半径 `edge + 2.38` 画圆盘，而地形真实水陆交线在 `edge + 3.1 ~ 3.5` 随角度与噪声起伏，交界处靠深度测试硬切；河流网格是固定宽度 `s.w * 1.03` 的条带，与地形雕刻宽度不一致。
+- 水潭出口处河面与潭面高度不连续，潭缘抬升的土坎在 `t = 0.018~0.055` 才被切开；`carvePool` 的 19m 过渡半径把高出水面 25m 的崖顶台地也向下拉，局部地形被压到水面以下。
+- 高原溪流末端越过崖口悬空、低洼侧外溢；瀑布水帘用常数 `lipZ`，而崖口线 `cliffLineZ(x)` 沿 x 倾斜约 ±2m，右侧副水帘顶部嵌入台地。
+- 远景河面在关闭平面反射后退化为解析天空，掠射角菲涅尔≈1 形成发白「纸带」；反射每 2 帧无条件重绘并与阴影刷新叠加形成掉帧尖峰。
+- `beautyRT` 的深度重建 pass 使用 `depthTest: false`，WebGL 不写深度，导致 effects 通道中水面 / 水帘 / 水雾 / 粒子对不透明场景的遮挡全部失效。
+
+</details>
+
+### Wind and Grass System
+
+`src/world/environment.ts` 的 `EnvironmentController` 统一产生风场、天气与玩家交互状态并写入 `src/world/envUniforms.ts` 的共享 uniform；草地、树木、水面、瀑布、雨丝、粒子与音频全部读取同一份状态。
+
+- **多层 3D 风场**：基础风（多周期正弦慢变 + 区域风力纹理）→ 中尺度行进波 `envWaveField`（主风向与偏转 +37° 两组波，波长 1× / 1.72×，速度 1× / 1.43×，64×64 区域纹理 G/B 通道提供相位扭曲与斑块包络）→ 局地阵风前沿 `envLocalGust`（最多 3 条同时存在，独立起点 / 方向 / 传播速度 7.5–12 m/s / 寿命 2.6–4.5s / 前沿宽度 4.6–8.8m，含渐起、峰值、衰减与 `rear` 恢复区包络）。
+- **每片草独立参数**：`aGust`（相位、频率倍率、幅度倍率、高度）与 `aFlex`（初始倾斜、响应速度、弹性恢复速度、叶宽）在几何生成时烘焙、流式合并时拷贝；当前约 70+ 个带属性 Mesh、约 103 万顶点。根部 `aWind = 0` 位移恒为 0，位移按悬臂剖面 `prof = w·(0.5 + 0.5w)` 分配。
+- **多层草叶运动**：整体倾斜 + 双频风波摆动（带 `resp` 滞后）+ 局地阵风伏低 + 阵风过境阻尼回摆（`rear` 包络 × 每片草 `recov`）+ 草尖细颤 + 强风高度下降 `drop`。近景（< 42m）完整双波 + 局地阵风，中远景退化为单波单频，LOD1 草毯使用低成本材质 `grassCardFar`。
+- **不同植物不同响应**：短草高频小幅、高草低频大摆、花头相对花茎延迟回弹、蕨类每片羽叶独立相位、灌木外围枝叶幅度大、芦苇低频大摆；乔木 / 针叶使用单波 `envWaveField1` + 含阵风分量的全局 `uWindGust`，阔叶与针叶按刚度分级摆动。
+- **风力分级**：微风（< 0.36）、和风（0.36–0.78）、强风（> 0.78）、阵风（阵风包络 > 0.28 且 strength > 0.68）。
+- **玩家交互**：1.75m 半径推草力（沿平滑后的移动方向与速度，越高倾斜越大），停步后约 0.6s 衰减回正；涉水触发 3 个环形缓冲的玩家涟漪与入水水花。
+
+<details>
+<summary><strong>aGust / aFlex 参数范围与 Shader 核心公式</strong></summary>
+
+| 属性 | 分量 | 含义 | 烘焙范围 |
+| --- | --- | --- | --- |
+| `aGust` (vec4) | x / y / z / w | 相位 0..1 / 摆动频率倍率 / 摆动幅度倍率 / 草叶高度（米） | 短草频率 ~1.1–1.42、高草 ~0.74–1.0；短草幅度 0.6–0.95、高草 1.0–1.5、花 / 蕨 1.0–1.5 |
+| `aFlex` (vec4) | x / y / z / w | 初始倾斜 0..1 / 响应速度 / 弹性恢复速度 / 草叶宽度（米） | 倾斜 0–0.24；响应：短草 0.8–1.16、高草 0.72–0.95、花头 ×0.52–0.68（延迟）、蕨 0.82–1.02；恢复 0.66–1.35 |
+
+- 悬臂剖面：`prof = w · (0.5 + 0.5w)`；根部固定，草尖最大。
+- 双频摆动：`sway1 = sin(ts·0.97 + a1 − lag·0.8)`，`sway2 = sin(ts·1.72 + a2 − lag·1.2)`，`lag = (1 − resp)·1.5`。
+- 阵风伏低：`gustBend = (localGust·1.42 + uWindGust·field·0.5)·(0.76 + 0.24·resp)`，沿 `lg.xy` 方向弯曲。
+- 回弹：`recOsc = sin(uTime·(2.5 + 2.1·recov) + phase·7π) × rear × (0.55 + 0.55·recov)`。
+- 草尖细颤：`flutterV = sin(ts·5.6 + …) × (0.3 + 0.7·field) × (0.45 + 1.1·w²)`。
+- 强风伏低：`drop = min(d2 / (2·max(H, 0.16)·1.35), 0.72·H·w)`，`d2 = |bendXZ|²`，保证草尖不穿地。
+
+| 植物 | 模式 | 行为 |
+| --- | --- | --- |
+| 短草（grass-a/b/low/wide、dry-grass） | `grass` | 根部固定；高频小幅细颤，对轻风敏感；强风沿风向伏低 |
+| 高草（grass-tall 带草穗） | `grass` | 低频大摆（`freq` 0.72–0.95、`amp` 1.2–1.5），草穗明显伏低 |
+| 草毯卡片（grass-carpet） | `grass` + LOD1 `grassCardFar` | LOD0 完整双波 + 局地阵风 + 回弹；LOD1 单波廉价风场 |
+| 野花（6 种花朵、羽扇豆） | 柔叶 `bladeKind = 1` | 花茎独立相位柔软摆动；花头 `resp × 0.52–0.68`、`amp × 1.06–1.24` → 延迟与回弹 |
+| 蕨类（林地蕨 + 树干旁蕨） | 柔叶 `bladeKind = 2` | 每片羽状复叶独立相位，叶尖 `aWind` 权重大，叠加高频颤动 |
+| 灌木（橡叶 / 阔叶） | 柔叶 `bladeKind = 3` | 每张枝叶卡片独立相位 / 方向；外围幅度大、中心枝干稳定；次级侧摆 ×1.45 |
+| 芦苇 / 香蒲 | 柔叶 `bladeKind = 0` | 低频大摆（`freq` 0.66–0.92、`amp` 1.1–1.42），蒲棒独立响应 |
+| 树冠 / 针叶 / 藤 / 芭蕉 / 竹 | `envPlantMotion` / `envConiferMotion` | 单波 + 斑块行进 + 主摆 / 次级侧摆 / 叶片细颤；随含阵风分量的全局 `uWindGust` 起伏 |
+
+</details>
+
+### Forest Streaming and LOD
+
+`src/world/streaming.ts` 的 `StreamingSystem` 用唯一一套流式系统管理树木、倒木、岩石、草丛、野花、蕨类、灌木、芦苇、芭蕉、竹子等全部可加载景物：
+
+- **空间划分与懒烘焙**：世界 `[-256, 256]²` 划分为 `64m × 64m` 的 `8×8 = 64` 个 Chunk。各模块启动时只向 Chunk 追加紧凑的实例数组，不创建 GPU 资源；Chunk 首次需要某档 LOD 时才按材质合并为「每材质一个 Mesh」，并一并拷贝 `aWind` / `aGust` / `aFlex` 等顶点属性。
+- **调度与预算**：任务按 `score = nearDist + 权重 + 视野加成` 排序，每帧最多构建 3 个任务且受 `buildBudgetMs = 2.4ms` 约束；若上一帧构建超过 6ms，本帧只处理 1 个任务。释放只看距离，已加载且未超出保留距离的 LOD 不会因转动镜头被重建。
+- **Impostor 图集**：启动时用真实近景树几何体 + 受光材质渲染 8 个变体（橡 / 枫 / 松 / 杉 × 2）到 1024×768 HalfFloat 图集（4×2 格，每格 256×384），LOD2 烘焙为两张交叉四边形并随风摆动、Bayer 4×4 抖动淡入淡出。
+- **平滑过渡**：LOD 切换时旧档 `uFade 1 → 0`、新档 `0 → 1`，交叉淡化 0.32 秒；每个 Chunk 每档的材质克隆通过 `makeFadeVariant` 注入屏幕空间哈希抖动。
+
+距离均为**相机到 Chunk 包围盒的最近水平距离**（米）：
+
+| 档位 | 进入 / 预构建 | 退出保持（迟滞） | 资源释放 | 内容 |
+| --- | --- | --- | --- | --- |
+| **LOD0** | 进入 ≤ 42；预构建 ≤ 50 且 `viewDot > -0.15` | ≤ 49 | 62m | 完整近景树、枯木 / 树桩 / 倒木、PBR 巨石、全部草丛 / 花 / 蕨 / 灌木 / 芦苇 / 芭蕉 / 竹；投射并接收阴影 |
+| **LOD1** | 进入 ≤ 108；预构建 ≤ 116 | ≤ 118 | 140m | 稀疏远景树冠与 `barkFar` 树干、Lambert 巨石、每 3 丛取 1 的稀疏草毯、合并的大植物；无阴影、Layer 2 |
+| **LOD2** | 视锥内或前方（`viewDot > 0.15`）且 ≤ 195 预加载；构建上限 270 | — | 285m（背后且 > 140m 提前释放） | Impostor 交叉卡片树 + 合并森林轮廓；无阴影、Layer 2、关闭动态细节 |
+
+统计暴露在 `__forest.streaming.stats` 与 Performance HUD：`chunksVisible / chunksLoaded / chunksTotal`、`lod {lod0, lod1, lod2}`、`lodChunks`、`pendingBuilds`、`buildsTotal`、`disposalsTotal`、`lastBuildMs`、`objectsLoaded`、`verticesLoaded` 等。
+
+### Environmental Audio
+
+`src/audio/audio.ts` 的 `AudioEngine` 是纯程序化 WebAudio（无外部音频文件）：
+
+- **L1 森林底噪**：主风（带通 + 低通随风力开合）、阵风高频层、远处树叶摩擦层、极轻环境底噪。
+- **L2 鸟类**：14 个鸟种（鹟 / 云雀 / 雀 / 鸫 / 䴓 / 啄木鸟 / 鹦鹉 / 巨嘴鸟 / 树蛙 / 猫头鹰 / 鹰 / 翠鸟 / 雨燕 / 渡鸦），8 种合成音色，按 7 个生态区域加权选种，随昼夜 / 天气 / 风力调整；每鸟种 4 变体 + 冷却 + 距离低通。
+- **L3 昆虫**：蟋蟀（黄昏 / 清晨）、蝉鸣（正午）、林间细昆虫，随昼夜 / 天气 / 区域调节。
+- **L4 随机事件**：树枝断裂、落叶沙沙、翅膀拍动、远处动物移动、鸟群齐鸣、蛙鸣；按区域 / 时段 / 风 / 雨加权，带冷却与并发上限。
+- **3D 空间音频与遮挡**：WebAudio Listener 约 30Hz 跟随相机；瀑布 3 层 HRTF Panner、河流 10 段 equalpower Panner；约 6.7Hz 用 `heightAt` 对听者 → 声源连线采样 6 点，被地形挡住时平滑驱动低通（16k → ~1.1kHz）与增益（×0.52）。
+- **天气与脚步**：雨幕噪声 + 打叶层 + 雨滴 tick 随雨量平滑起落；六类地表脚步（`grass` / `tallgrass` / `wetgrass` / `dirt` / `stone` / `water`）由位移累计驱动步频。
+
+<details>
+<summary><strong>Audio API</strong></summary>
+
+```ts
+import { AudioEngine, type AudioFrameInfo } from './audio/audio';
+const audio = new AudioEngine();
+await audio.start();                             // 必须在用户手势（点击「进入森林」）中调用，幂等
+audio.setTimeOfDay('dusk');                      // 清晨 / 正午 / 黄昏的鸟鸣、虫鸣与风
+audio.update(dt, elapsed, info: AudioFrameInfo); // 主循环每帧调用：env 快照 + 听者位姿 + 速度 / 涉水 / 区域
+audio.setMuted(true); audio.toggleMute();        // M 键或右上角喇叭按钮
+audio.getState();                                // 各层增益、事件计数、最近鸟种 / 地表、并发数、遮挡系数
+audio.dispose();
+```
+
+</details>
+
+### Tests and Debug Interface
+
+- **冒烟测试** `scripts/smoke.mjs`（基于 `playwright-core`）：当前 **33/33 项通过**，开发服务器、生产预览与 GitHub Pages 子路径模拟（将 `dist/` 部署到 `/primal-woods/`）均通过。覆盖场景加载与元素数量、启动界面 / 时刻预览 / 移动 / 疾行 / FOV / 时刻切换 / 静音 / 隐藏 HUD / 重置、区域发现与古树碰撞、Streaming Chunk 与三级 LOD、Water Boundary 审计（0 问题）、Water Debug Mode、Performance HUD、Environment Controller、天气平滑切换与雨丝、阵风调度、分层 3D 音频、`aGust` / `aFlex` 独立参数（相位种类 ≥ 30、跨度 > 0.8）、局地阵风包络（渐起 → 峰值 → 衰减）与风力分级，以及零控制台错误 / 零着色器与 WebGL 警告。
+- **自动性能测试** `scripts/perf-test.mjs`：9 个场景（开阔草甸、森林密集区、河谷区域、瀑布水潭、原始丛林、快速旋转视角、连续移动加载、小雨河畔、阵风森林），每场景稳定后连续采样 4s，输出 `docs/perf-results.json`。
+- **类型检查与构建**：`pnpm build` = `tsc --noEmit && vite build`；当前产物 `dist/assets/index-*.js` 约 921 KB（gzip 约 272 KB）。
+
+<details>
+<summary><strong>Debug API (window.__forest)</strong></summary>
+
+```js
+__forest.getStats()                      // fps / 帧时间 / CPU 耗时 / calls / triangles / 位置 / 区域 / 分辨率
+__forest.getPerfStats()                  // Performance HUD 的完整快照（含 gpuPasses / lodChunks / streaming / memMB）
+__forest.setPerfPanel(true)              // 打开性能面板并启用 GPU 计时
+__forest.getWaterAudit()                 // { water: {...}, waterfall: {...} } 水体与瀑布审计结果
+__forest.setWaterDebug(true)             // Water Debug Mode（等同按 G）
+__forest.env                             // EnvironmentController 实例
+__forest.getEnv()                        // { weather:{cloudCover,rain,fog,wetness,dim,kind,target,transitioning,auto}, wind:{dirX,dirZ,angle,strength,base,gust,level,sway,localGust}, regionWind, fallsProximity, time }
+__forest.setWeather('rain', true)        // 立即 / 平滑切换天气；cycleWeather()、forceGust(0.9)、setWeatherAuto(false)
+__forest.setWind(0.2)                    // 临时固定基准风力（0.1 微风 / 0.5 和风 / 0.95 强风；传 null 恢复自动变化）
+__forest.forceLocalGust(1.0)             // 在镜头前草地生成一条局地阵风前沿（最多 3 条同时存在）
+__forest.audio.getState()                // 分层音频诊断（各层增益 / 事件 / 脚步 / 遮挡 / 并发数）
+__forest.weatherFx                       // 雨丝粒子（particleCount = 1400）
+__forest.streaming.stats                 // 流式加载统计（chunks / lod / pendingBuilds / buildsTotal / lastBuildMs …）
+__forest.pipeline.frameStats             // 当前帧各通道 calls / triangles / CPU ms
+__forest.pipeline.gpuProfiler.getStats() // GPU 各通道 ms / ema / 支持与启用状态
+__forest.setTime('dusk', true)           // 立即切换时段
+__forest.lookAt(x, z, tx, tz, pitch)     // 传送到 (x, z) 并面向 (tx, tz)
+__forest.lookAtWithY(x, z, tx, ty, tz)   // 面向带高度的目标点
+__forest.setCameraPose(x, y, z, yaw, pitch)
+__forest.info                            // 各类实例数量统计
+```
+
+</details>
+
+## Performance Engineering
+
+### Test Conditions
+
+- **设备**：Mac（2018 款 13" MacBook Pro 级，**Intel Iris Plus Graphics 645** 核显，无独立显卡）。
+- **显示与浏览器**：**1440×900 视口、DPR 1**，Headless Chrome 159（Google Chrome for Testing），ANGLE Metal 后端，`EXT_disjoint_timer_query_webgl2` 可用。
+- **方法**：`pnpm perf` → `scripts/perf-test.mjs`，每场景稳定 1.1s 后连续采样 4s 的 `requestAnimationFrame` 帧间隔，记录 FPS、帧时间均值 / p95 / p99、Draw Calls、三角形、CPU Update、GPU 各通道 EMA、Chunk / LOD、粒子与内存估算，同时写入宿主机 1 分钟平均负载。
+- **本次最终运行**：`docs/perf-results.json`，时间 `2026-12-27T14:10:01Z`，宿主机负载 5.29 → 5.69；基线为 `docs/perf-baseline.json`（时间 `2026-12-27T04:30:08Z`，优化前 7 场景，同一设备 / 视口 / 脚本，未采集 CPU / GPU 通道耗时）。
+- **说明**：宿主机为共享环境，后台任务会使 GPU 时钟 / 调度波动 ±20–30%（重构期间同一份代码在不同时刻曾测得 51–60 FPS）；下表为最终源码的一次完整运行，复测请以本机 `pnpm perf` 实时结果为准。未实测的硬件 / 浏览器不做任何「达到 50 / 60 FPS」的保证。
+
+### Results
+
+9 个测试场景全部达到 **60.0–60.2 FPS**（60Hz 垂直同步上限），p95 帧时间 16.7–16.8ms；CPU Update 0.45–0.77ms，GPU 合计 10.22–13.54ms。基线 7 场景为 12.2–16.7 FPS。
+
+| 场景 | 基线 FPS | 最终 FPS | 帧时间均值 / p95 | CPU Update | GPU 合计 | Draw Calls（基线 → 最终） | 三角形（基线 → 最终） |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 开阔草甸 | 12.2 | **60.2** | 16.60 / 16.7 ms | 0.77 ms | 13.24 ms | 532 → 162 | 3.98M → 0.83M |
+| 森林密集区 | 12.6 | **60.2** | 16.62 / 16.8 ms | 0.75 ms | 12.53 ms | 470 → 123 | 3.98M → 0.76M |
+| 河谷区域 | 15.2 | **60.1** | 16.63 / 16.7 ms | 0.45 ms | 10.60 ms | 359 → 86 | 3.54M → 0.68M |
+| 瀑布水潭 | 14.1 | **60.1** | 16.63 / 16.7 ms | 0.59 ms | 10.97 ms | 404 → 112 | 2.52M → 0.50M |
+| 原始丛林 | 13.8 | **60.0** | 16.67 / 16.7 ms | 0.54 ms | 13.54 ms | 531 → 104 | 4.41M → 0.80M |
+| 快速旋转视角 | 15.3 | **60.2** | 16.62 / 16.8 ms | 0.61 ms | 11.50 ms | 334 → 116 | 3.30M → 0.79M |
+| 连续移动加载 | 16.7 | **60.2** | 16.61 / 16.7 ms | 0.69 ms | 11.54 ms | 471 → 164 | 3.37M → 0.64M |
+| 小雨河畔（rain=1） | — | **60.2** | 16.60 / 16.7 ms | 0.58 ms | 10.22 ms | — → 86 | — → 0.69M |
+| 阵风森林（gust=0.90） | — | **60.2** | 16.61 / 16.7 ms | 0.52 ms | 13.08 ms | — → 123 | — → 0.76M |
+
+- `小雨河畔` 强制 `rain`：雨量 1、湿度 0.95、粒子数 2658（含 1400 雨丝）；`阵风森林` 持续阵风：`windStrength = 1.39`、`windGust = 0.89`、`level = gust`。最终运行期间多条场景恰好有局地阵风前沿经过（`localGust` 0.03–1.10），帧率仍保持 60。
+- 上表数据全部取自 `docs/perf-baseline.json` 与 `docs/perf-results.json`；`docs/perf-baseline.json` 的 CPU / GPU 通道字段为 `null`（未采集）。
+
+<details>
+<summary><strong>GPU 通道明细与内存 / Chunk 统计（最终运行，EMA ms）</strong></summary>
+
+| 场景 | reflection | opaque | backdrop | effects | final | GPU 合计 | 内存估算 | 可见 / 已加载 Chunk |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 开阔草甸 | — | 11.11 | 0.55 | 0.16 | 1.42 | 13.24 | 271 MB | 41 / 42 |
+| 森林密集区 | — | 10.51 | 0.53 | 0.11 | 1.38 | 12.53 | 288 MB | 32 / 34 |
+| 河谷区域 | — | 8.52 | 0.52 | 0.65 | 0.91 | 10.60 | 277 MB | 25 / 29 |
+| 瀑布水潭 | — | 7.03 | 0.47 | 2.59 | 0.88 | 10.97 | 262 MB | 26 / 27 |
+| 原始丛林 | — | 11.30 | 0.53 | 0.82 | 0.90 | 13.54 | 295 MB | 27 / 28 |
+| 快速旋转视角 | — | 9.64 | 0.51 | 0.12 | 1.23 | 11.50 | 283 MB | 30 / 32 |
+| 连续移动加载 | 1.47 | 7.46 | 0.48 | 1.24 | 0.89 | 11.54 | 298 MB | 38 / 40 |
+| 小雨河畔 | — | 7.96 | 0.49 | 0.88 | 0.90 | 10.22 | 285 MB | 25 / 29 |
+| 阵风森林 | — | 11.05 | 0.53 | 0.11 | 1.39 | 13.08 | 294 MB | 32 / 34 |
+
+- 反射仅在镜头移动 / 转动时每 2 帧重绘一次（静止时复用已有贴图），多数静止场景末帧的活跃通道不含 `reflection`；`连续移动加载` 含 reflection 1.47ms。
+- `effects` 在瀑布水潭为 2.59ms（水潭水面 + 3 层水帘 + 120 水雾 + 240 水花 + 彩虹 + 光柱等），是最重的透明通道。
+- 内存估算口径为 JS 堆 + 纹理 + 几何体 + 流式 Chunk 顶点（不含草地 `aGust` / `aFlex` 额外约 34MB 显存）。
+
+</details>
+
+### Optimization Techniques
+
+- **水体边界自动审计** — 用 `findShoreSpan` / 水潭边界表 / 裙边 / `uClipPool` 代替写死的固定宽度与半径；每次启动执行 5 项审计，当前 0 处穿模 / 悬空，问题不会在后续修改中悄悄回归。
+- **Chunk Streaming** — 64m Chunk 懒烘焙：启动时只收集实例数组，Chunk 首次需要某档 LOD 时才合并为每材质一个 Mesh；每帧构建预算 2.4ms、最多 3 个任务（上一帧 > 6ms 时限 1 个），静止时 `pendingBuilds = 0`。
+- **三级 LOD** — LOD0 / LOD1 / LOD2 + Impostor 图集（4×2 HalfFloat），带迟滞距离与 0.32s 交叉淡化；LOD1 / LOD2 放入 Layer 2，不参与阴影与平面反射；全场景三角形从基线 2.52M–4.41M 降到 0.50M–0.83M。
+- **GPU Instancing 与合并烘焙** — 雨丝、水雾、水花、光柱、萤火虫、花粉、蝴蝶、鸟群、落叶与 2220 颗卵石使用实例化缓冲；流式系统把每 Chunk 每材质合并为少数 Mesh，Draw Calls 从基线 334–532 降到 86–164。
+- **Shader 动画** — 草 / 树叶的风场位移、水面法线与泡沫、瀑布水帘、雨丝、水花等全部在顶点 / 片元着色器完成，CPU 不逐帧遍历草叶、不修改水体网格；每帧 JS 更新（输入、相机、流式规划、环境场、音频、HUD）仅 0.45–0.77ms。
+- **反射分辨率与调度管理** — 反射缓冲 640×360（`?quality=low` 时 448×252），只渲染 Layer 0；仅在靠近水体且水体位于视野前方时启用，镜头移动 / 转动时每 2 帧刷新，静止时复用（150 帧兜底），并限制层与渲染目标尺寸。
+- **视锥体剔除与可见性** — 以 Chunk 包围球做 `Frustum.intersectsSphere` 与 `viewDot` 判定：背后 Chunk 不构建 LOD2，前方 / 视锥内 Chunk 获得预加载优先级；资源按距离释放，透视相机视锥外的合并 Mesh 由 Three.js `frustumCulled` 剔除。
+- **材质与光照降本（阶段性实测记录）** — 植被 Lambert 化；地形宏观烘焙色图 + 细节采样；天空 CubeMap 烘焙（opaque 天空约 6ms → 1ms）；水体 / 瀑布改用 256² 噪声贴图（瀑布水潭 effects 通道阶段实测约 7.2ms → 2.7ms）；阴影按需刷新（移动 > 4.2m / 切时段 / 12s 兜底）；移除游戏内 HUD 的 `backdrop-filter`（无头环境下曾占 3–4ms/帧，使带 HUD 帧率从 60 降到 52–56 FPS）；自适应像素比（默认上限 1.35，`fpsSmooth < 31` 持续 2 秒时每 2 秒降 0.25，最低 1.0）。
+- **Performance HUD** — `F` 键或 `?perf=1`：FPS、帧时间、CPU Update / Render CPU、Draw Calls、Triangles、GPU 总耗时与各通道 EMA、可见 / 已加载 Chunk、LOD 对象与区块数、水体 / 瀑布件 / 粒子数、内存估算、风 / 天气、渲染分辨率与像素比；每 0.25s 刷新，`__forest.getPerfStats()` 返回同口径 JSON。
+- **自动化性能测试** — `pnpm perf` 运行 9 个场景并写入 `docs/perf-results.json`（含设备、视口、宿主机负载、每场景完整指标与环境快照）；`docs/perf-baseline.json` 保留优化前基线，便于同机对比。
+
+### Bottlenecks and Untested
+
+- **GPU 余量很小** — opaque 通道 7.0–11.3ms、GPU 合计 10.2–13.5ms，贴近 16.67ms 的 60Hz 帧预算；`阵风森林` / `原始丛林` / `森林密集区` 最敏感。宿主机存在重负载时（开发期间曾出现 `ApplicationsStorageExtension` 占用 90–100% CPU、load 9–13），同一场景可掉到 42–56 FPS；沉浸感 2.0 阶段的一次运行中 `阵风森林` 为 56.0 FPS（p95 33.3ms），草地风场重构后的最终运行为 60.2 FPS。
+- **高 DPR / Retina 与更多硬件待测** — 全部实测仅在 1440×900、DPR 1 下完成；默认像素比上限 1.35 在 Retina 屏上渲染像素数约为实测的 1.8 倍，尚未在 2880×1800 或 DPR 1.35 下实测，**待测**。Firefox / Safari、NVIDIA / AMD / Apple Silicon 同样**待测**。
+- **单块 Chunk 首次合并耗时** — 最重的 LOD0 Chunk 首次合并仍可能单帧 6–15ms（任务不可拆分，预算只在任务之间检查）；已通过「重任务后每帧最多 1 个 + 2.4ms 预算」限制连续掉帧，但更快移动 / 瞬移时仍可能出现单帧 33ms。
+- **瀑布水潭与透明叠加** — effects 通道 2.59ms（水潭水面 + 3 层水帘 + 水雾 + 水花 + 彩虹 + 光柱）；提高分辨率或增加水雾 / 粒子数量时会先成为瓶颈。
+- **音频听感未验证** — 无头环境无法「试听」，各层增益与音色参数按经验设定并加了总线压缩器防削波，真机听感需人工确认与微调。
+- **加载时间** — 4–8 秒（一次性水体边界扫描、8 变体 Impostor 烘焙、三张天空 CubeMap 烘焙、地形宏观色图与贴图生成），全部在主线程同步完成，期间显示进度条。
+
+## Quick Start
+
+**环境要求**：Node.js ≥ 18（开发使用 Node 24）、pnpm（本地开发与 CI 使用 pnpm 12，lockfile v9）、支持 **WebGL2** 与半浮点渲染目标 / 浮点纹理线性过滤的桌面浏览器。首次加载需 4–8 秒生成世界。
+
+### Local Development
 
 ```bash
 # 1. 安装依赖
 pnpm install
 
 # 2. 启动开发服务器
-pnpm dev            # 默认 http://localhost:5173
+pnpm dev            # http://localhost:5173
 
 # 3. 生产构建与本地预览
-pnpm build          # tsc --noEmit && vite build
-pnpm preview        # 默认 http://localhost:4173
+pnpm build          # tsc --noEmit && vite build → dist/
+pnpm preview        # http://localhost:4173
 
 # 4. 自动化测试（需要先启动 dev 或 preview 服务器）
-pnpm smoke                                              # 冒烟测试（默认访问 5173）
+pnpm smoke                                              # 冒烟测试 33 项（默认访问 5173）
 node scripts/smoke.mjs "http://localhost:4173/?dpr=1"   # 针对生产构建
 pnpm perf                                               # 自动性能测试 → docs/perf-results.json
 ```
 
-> 若首次安装时 pnpm 提示 `Ignored build scripts: esbuild`，仓库中的 `pnpm-workspace.yaml` 已声明 `allowBuilds: esbuild: true`，正常情况下直接 `pnpm install` 即可。
+> 仓库中的 `pnpm-workspace.yaml` 已声明 `allowBuilds: esbuild: true`，正常情况下 `pnpm install` 不会出现 esbuild 构建脚本被忽略的问题。
 
-### 部署到 GitHub Pages
-
-仓库已内置 GitHub Actions 工作流（`.github/workflows/deploy.yml`），推送到 `main` 即自动构建并发布到 GitHub Pages。`vite.config.ts` 使用 `base: './'`（相对资源路径），因此构建产物可以部署在 `https://<用户名>.github.io/<仓库名>/` 这类子路径下；`public/.nojekyll` 用于关闭 GitHub Pages 的 Jekyll 处理。
-
-**首次发布步骤：**
-
-```bash
-# 1. 在 GitHub 上新建一个空仓库（例如 primal-woods，不要勾选自动生成 README / .gitignore）
-# 2. 关联远程并推送 main 分支（SSH 或 HTTPS 地址二选一）
-git remote add origin git@github.com:<用户名>/primal-woods.git
-# 或：git remote add origin https://github.com/<用户名>/primal-woods.git
-git push -u origin main
-```
-
-推送后：
-
-1. Actions 中的 **Deploy to GitHub Pages** 工作流会自动执行：`pnpm install --frozen-lockfile` → `pnpm build`（含 `tsc --noEmit`）→ 上传 `dist/` → 部署 Pages；也可以在 Actions 页面手动 **Run workflow**（`workflow_dispatch`）。
-2. 若仓库尚未开启 Pages，工作流里的 `actions/configure-pages`（`enablement: true`）会尝试自动把发布源设为 **GitHub Actions**；如果因权限未能自动开启，请到仓库 **Settings → Pages → Build and deployment → Source** 手动选择 **GitHub Actions**，然后重新运行工作流。
-3. 部署完成后访问 `https://<用户名>.github.io/<仓库名>/`（地址也会显示在 Actions 的 deploy job 输出与仓库 `github-pages` environment 中）。
-
-说明：`dist/` 由 CI 现场构建，不纳入版本库；`docs/previews/` 预览图随仓库提交供 README 引用。本地可用任意静态服务器把 `dist/` 放在子目录下验证相对路径（本项目已验证：将 `dist/` 放到 `/primal-woods/` 子路径后 `node scripts/smoke.mjs` 33/33 全部通过）。
-
-可选 URL 参数：
+### URL Parameters
 
 | 参数 | 说明 |
 | --- | --- |
 | `?quality=low` | 低画质模式：降低初始像素比上限与反射缓冲尺寸（448×252） |
-| `?dpr=1` | 强制指定渲染像素比（用于截图 / 低配设备） |
-| `?perf=1` | 启动后直接打开 Performance HUD，并启用 GPU 计时（`EXT_disjoint_timer_query_webgl2`） |
-| `?debug=water` | 启动后直接打开 **Water Debug Mode**（开发调试用，默认关闭） |
+| `?dpr=1` | 强制指定渲染像素比（截图 / 低配设备） |
+| `?perf=1` | 启动后直接打开 Performance HUD，并启用 GPU 计时 |
+| `?debug=water` | 启动后直接打开 Water Debug Mode（默认关闭） |
 | `?weather=sunny\|cloudy\|fog\|rain` | 启动时立即设为指定天气（默认晴朗，之后由自动调度器平滑演变） |
 | `?wind=gust` | 启动时立即触发一次阵风 |
 
-首次加载需要 4–8 秒生成地形、植被、贴图、烘焙天空 CubeMap 并一次性求解水体边界（加载界面显示各阶段进度）。加载完成后**实时森林画面已在背景中运行**，点击「进入森林」即可锁定鼠标开始探索。
+### Deploy to GitHub Pages
 
----
+- 推送到 `main` 即触发 `.github/workflows/deploy.yml`：`pnpm install --frozen-lockfile` → `pnpm build`（含 `tsc --noEmit`）→ 上传 `dist/` → `actions/deploy-pages`；也可在 Actions 页面手动 **Run workflow**。
+- `vite.config.ts` 使用 `base: './'`（相对资源路径），可部署在仓库子路径下；`public/.nojekyll` 关闭 Jekyll 处理。若仓库尚未开启 Pages，工作流中的 `actions/configure-pages`（`enablement: true`）会尝试自动把发布源设为 **GitHub Actions**；如因权限失败，请到 **Settings → Pages → Build and deployment → Source** 手动选择 **GitHub Actions** 后重新运行工作流。
+- 当前在线地址：[https://violet-evergarden.github.io/forest/](https://violet-evergarden.github.io/forest/)。本地可把 `dist/` 放到任意静态服务器的子目录下验证相对路径（本项目已验证：将 `dist/` 放到 `/primal-woods/` 子路径后 `node scripts/smoke.mjs` 33/33 通过）。
 
-## 二、操作说明
+## Controls
 
 | 按键 / 操作 | 功能 |
 | --- | --- |
@@ -112,681 +546,44 @@ git push -u origin main
 - 在无法锁定指针的环境（如部分嵌入式浏览器）中，可用鼠标按住拖拽环顾四周，键盘依旧可用。
 - 移动端未提供虚拟摇杆；本项目面向桌面端键鼠体验。
 
----
+## Roadmap
 
-## 三、七大生态区域
+> 以下仅列出当前版本尚未完成、未验证或计划继续改进的方向；已完成的功能不在路线图中重复列出。
 
-整片森林约 520 × 520 米，可活动半径约 214 米，各区域之间通过权重高斯 + 噪声自然过渡，没有硬边界。HUD 左上角会随位置实时显示当前区域，第一次进入新区域时弹出「新发现」提示。
+### Planned Improvements
 
-| 区域 | 位置（世界坐标） | 生态特征 |
+| 方向 | 当前状态 | 下一步 |
 | --- | --- | --- |
-| **外围草甸** | 出生点 `(38, 144)` 一带 | 开阔草地、成片野花、稀疏橡树 / 枫树、蝴蝶与飘落秋叶；河流从西北蜿蜒而来 |
-| **幽深密林** | 东北 `(66, -62)` 附近 | 高密度松树、杉树与阔叶树，厚苔藓、蕨类、倒木、树桩、枯立木；林下昏暗，是萤火虫的主要栖息地 |
-| **蜿蜒河谷** | 自水潭 `(-40, -103)` 向东南贯穿全图 | 宽度随地形变化的水面、浅滩急流白沫、深水弯道、岸边芦苇香蒲、倒映林木的流动水面 |
-| **飞瀑深潭** | 北部 `(-42, -116)` / 崖壁 `z ≈ -151` | 约 24 米落差的主水帘 + 两条副水帘、岩壁、天然水潭、睡莲与荷花、湿润巨石、动态水雾、飞溅水花与彩虹 |
-| **原始丛林** | 东部 `(112, 34)` 附近 | 大型芭蕉 / 大叶植物、翠竹、缠绕藤蔓与垂挂藤帘、板根、巨型蕨类与丰富的林下层次 |
-| **古树圣地** | 西部 `(-102, 30)` | 高约 50 米的巨型古树：盘根错节的巨根、板根褶皱、朝向草甸的幽深树洞、树洞上方的垂藤与垂叶、树冠垂挂的藤帘；周围是厚落叶层与野花 |
-| **岩石山谷** | 西北 `(-118, -45)` 一带 | 起伏山丘、山脊、巨石露头、天然岩洞（巨石拱门 + 钟乳石 + 幽暗洞内）、岩缝与苔藓 |
-
-**推荐探索路线**：从草甸出发 → 沿河向西北 → 西侧古树圣地 → 继续向西北进入岩石山谷与岩洞 → 折向东北抵达飞瀑深潭 → 沿瀑布顶端高原溪流向上或转向东侧原始丛林 → 穿过竹林回到草甸。
-
----
-
-## 四、场景与生态内容
-
-### 1. 森林与树木
-- **松树**（2 变体）与 **杉树**（2 变体）、**橡树**（2 变体）与 **枫树**（2 变体），共 8 种树形；枫树带绿 / 金黄 / 橙 / 红多套秋色。全图 1020 棵树 + 34 棵枯立木、48 个树桩、80 余根倒木、近 200 根枯枝。
-- **巨型古树**：独立高精度模型（约 50 米高，板根、贴地巨根、树洞、约 300 张大型叶簇卡片、垂藤与低垂宽叶），始终以最高细节渲染并在树冠处摆动。
-- 每个可活动范围内的树都注册了圆形碰撞体，倒木使用多点胶囊碰撞。
-
-### 2. 草地与地表生态
-- **地形**：216×216 段网格（约 9.4 万三角形），覆盖 fbm / 山脊噪声、山谷丘陵、古树土丘、丛林低地、瀑布高原与外围环形山脉；河道、水潭与高原溪流由 `heightfield.ts` 雕刻。
-- **地表材质**：启动时把草地 / 腐殖土 / 岩石 / 沙地的生态权重与噪声烘焙成 217² 宏观色图 + 256² 中性细节图，运行时使用 `MeshLambertMaterial` + 少量细节采样 + 光斑调制（取代第一阶段逐像素混合四层 PBR 的重着色器）。
-- **草丛**：立体草叶簇（5 种，约 1.48 万丛）+ 交叉草毯卡片（2.9 万张）+ 枯草簇 1300，共约 4.4 万丛，配合 3D 风场形成草浪并接收树影；**野花 6 种** 4080 株；**蕨类** 1600 株；灌木 520、芦苇香蒲 863、芭蕉 / 大叶植物 300、竹子 223、睡莲与荷花 46；72 片实时飘落的落叶。
-- 草、花、蕨、灌木、芦苇、竹子等按 64m Chunk 烘焙合并（见「动态加载架构」），LOD0 全量、LOD1 稀疏合并。
-
-### 3. 河流生态
-- 约 458 米长的 Catmull-Rom 样条河道，水面宽度与河床由地形雕刻决定；中心水深 0.9–2.6 米。
-- 河水从水潭的 6.35 米以零坡度平滑起步（`riverSurfaceY` 指数 1.42）缓降到下游的 1.0 米，与水潭水面在出口处连续。
-- 河床与岸边有 2220 颗实例化鹅卵石 / 溪石，透过水面可见；水体折射、吸收、焦散、平面反射、太阳高光与流动白沫全部在着色器中完成，CPU 不逐帧修改水体网格。
-- 水面网格不再是固定宽度的矩形条带：每一横截面的左右水边线由 **Water Boundary System** 沿地形高度场扫描求得（见第五节）。
-
-### 4. 瀑布生态
-- 岩壁前的主水帘 + 左右两条细水帘（共 3 层透明水帘网格），着色器使用 256² 可平铺噪声贴图叠加纵向流动水纹、白色水花、边缘撕裂与底部白沫，并按崖面地形自动贴合（`cliffFrontZ` 防穿岩）。
-- 高原溪流沿崖口溢流缺口汇入水帘顶部，水帘落点位于水潭水面范围内并略低于潭面。
-- **水雾**：120 个实例化公告板雾团（优化前 210），围绕落点两侧与深潭上方翻涌；镜头距离 > 118m 时自动隐藏（远景低成本）。
-- **飞溅水花**：240 个抛物线运动的水滴粒子（实例池，着色器计算运动，无 CPU 逐粒子更新）。
-- **彩虹**：面向镜头的加色光谱弧（噪声贴图驱动），靠近瀑布且天空较亮时显现，> 80m 隐藏。
-- 潭面使用**平面反射**（640×360 HDR），与折射、深度吸收、岸边细沫和落点白沫叠加。
-
-### 5. 原始丛林
-- 高密度芭蕉 / 大叶植物、竹丛（翠竹带竹节与叶簇）、树冠悬垂藤蔓与藤帘；丛林里树木与阔叶灌木密度显著高于草甸，地形略低，配合环境光与薄雾营造潮湿幽暗的氛围。
-
-### 6. 岩石与山体
-- 6 种棱面不规则岩石几何体，431 块实例化巨石（LOD0 PBR / LOD1 Lambert 合并烘焙）+ 2220 颗卵石；瀑布岩壁为独立曲面网格（层理、裂缝、湿润暗色与苔藓）；山谷中有巨石堆叠的岩洞（钟乳石、暗面、碰撞体）与天然岩缝。
-
-### 7. 动态生态细节
-- 所有植被通过顶点着色器风场摆动（树木、草浪、蕨类、花朵、灌木、芭蕉叶、竹竿、藤蔓、芦苇）。
-- 河面、溪流与瀑布持续流动；水面法线、泡沫、焦散由时间 uniform 驱动。
-- **萤火虫**约 250 只、**花粉 / 微尘** 520 个、**蝴蝶** 30 只、**鸟** 26 只、**落叶** 72 片；粒子总数（含瀑布水雾与水花）约 1258 个，全部实例化并由 Shader 更新。
-- **树冠光斑**：地表着色器叠加随风漂移的直射光调制。
-
----
-
-## 五、水体穿模修复方案（Water Boundary System）
-
-### 5.1 先定位到的根因（修复前）
-
-| 现象 | 根因 |
-| --- | --- |
-| 水潭边缘要么露出一圈水下河床、要么水盖住岸边 | 水潭网格按固定半径 `(edge + 2.38)` 画圆盘，而地形真实水陆交线在 `edge + 3.1 ~ 3.5`（随角度、噪声起伏），两者最多相差 ~1m；交界处靠深度测试硬切 |
-| 河流在远处/岸边出现"硬边"或悬空 | 河道网格是固定宽度 `s.w * 1.03` 的条带，与地形雕刻宽度 `s.w * 1.05` 不一致；弯道与浅滩处地形高于/低于水面的位置不固定 |
-| 水潭出口处河面"断开"或出现土坎 | 潭缘抬升形成的土坎在 `t = 0.018~0.055` 才被河道雕刻切开，且潭面 6.35m 与河面起步高度不连续 |
-| 左侧崖口台地异常低洼（水面外溢/悬空） | `carvePool` 的 19m 过渡半径把高出水面 25m 的崖顶台地也按比例向下拉（`lerp` 到潭底高度），局部地形被压低 1~2m 到水面以下 |
-| 高原溪流末端越过崖口悬空 / 侧向溢出 | 溪流横截面沿弯道法线倾斜采样导致末端探出崖面；溪流雕刻在低洼一侧没有足够高的堤岸；崖口处溪槽雕刻延伸到崖面上 |
-| 瀑布顶部水帘嵌入岩壁 | 水帘使用常数 `lipZ`，而崖口线 `cliffLineZ(x)` 沿 x 方向倾斜约 ±2m，右侧副水帘顶部（x≈-36）实际位于台地内部 |
-| 远景河面呈一片发白的"纸带" | 河面在 17m 外关闭平面反射后退化为仅采样解析天空，掠射角菲涅尔≈1 → 均匀亮灰；且反射每 2 帧无条件重绘、与阴影刷新叠加形成掉帧尖峰 |
-| 前景的香蒲 / 岩石 / 岸边物体被水面盖住 | `beautyRT` 的深度重建 pass 使用了 `depthTest: false`；**WebGL 在关闭深度测试时不会写入深度缓冲**，导致 `gl_FragDepth` 赋值被忽略，effects 通道里水面 / 水帘 / 水雾 / 粒子对不透明场景的深度测试全部失效（调试叠加层也因此浮在崖壁之上） |
-
-### 5.2 修复方案
-
-1. **统一边界系统 `src/world/waterBounds.ts`**
-   - `findShoreSpan(cx, cz, nx, nz, surfY, maxSide, step, cliffClip)`：沿任意横截面从中心向两侧扫描 `heightAt()`，返回地形高度与水面高度相交的位置（左右水边线距离）。河流、溪流的水面宽度、水潭半径全部由它求得，不再写死宽度。
-   - **水潭边界查找表**（128 段极角）：从潭心射线扫描地形-水面交线得到每角度水边半径 `POOL_RIM[θ]`；被河道切穿的"出口扇区"自动识别并封口为 `edge + 1.9`，同时打包为 129×1 浮点纹理 `pool-rim-table` 供河道着色器采样。
-   - **互补拼接**：水潭网格覆盖 `r < POOL_RIM(θ)`；河道网格从 `t = 0`（潭心方向）开始生成，片元着色器 `uClipPool` 用水潭边界纹理 `discard` 掉落在水潭内的片元，河道在水潭外侧接续。绘制顺序固定（水潭 `renderOrder 9` → 河道 `10`），出口处河道水面（略低于潭面 1~2cm）覆盖潭面伸入河道的裙边。
-   - **下折裙边（skirt tuck）**：所有水体网格最外圈是一条比水面低 7cm 的裙边，顶点精确落在水边线上并沉入地形；相邻内圈收回 0.4m 于水面上。可见水陆交界由地形与水面自然相交形成，既无悬空也无 z-fighting；若边界处地形低于水面（崖口溢流缺口），裙边顺势垂落到地形（最多 4.5m），不凭空悬浮。
-   - **水平面约束**：水潭出口处 `riverSurfaceY(t)` 改为零坡度起步（指数 1.42），潭面与河面连续；崖口溪流横截面固定沿 x 轴采样（与 `carvePlateauStream` 的沟槽定义一致），并以 `cliffClip` 限制水面不得越过崖口线。
-   - **地形配合（不是抬高水面/隐藏水体/删地形）**：
-     - `carvePool` 过渡带对高出水面 1.5~5.5m 以上的岩壁/台地不再向下拉扯（`blend *= 1 - smoothstep(surf+1.5, surf+5.5, y)`）；
-     - `carveRiver` 从 `t = 0` 起平滑切入，使河道从潭心自然穿过潭缘土坎；
-     - `carvePlateauStream` 沿中心线开槽、槽缘外侧 1.6m 内强制抬升 ~1m 形成最低堤岸（低洼一侧不再外溢），并以 `cliffLineZ(x)` 为基准收束为溢流缺口，崖面保持原始岩体。
-2. **瀑布水帘贴合岩壁 `waterfall.ts`**：`buildSheetGeometry` 对每个顶点用 7 步二分在崖面上求 `cliffFrontZ(x, y)`（地形高度降到 `y - 0.28` 的位置），水帘 z 取 `max(自由落体轨迹, 崖面位置)`，自动沿崖壁鼓包下垂；底部一行必须落在水潭水面范围内且不高于潭面。
-3. **水位与岸线着色**：顶点属性 `aShore`（0 在裙边→1 内部）与 `aDepth` 驱动浅水色、岸边细沫、顶点波动衰减（岸边不上下浮动穿出岸坡）；河流浅滩白沫与水潭落点白沫分别独立。
-4. **水体着色性能与质量**：新增 `src/world/waterTex.ts` 生成 256² 可平铺 RGBA 噪声贴图（法线 xy / 泡沫 / 焦散），水面、瀑布水帘、彩虹全部改为贴图采样（替代每像素多层实时值噪声）；水面法线用两层不同尺度/流速采样叠加；折射与焦散只在 `eyeDist < 42~58m` 执行；视角很远时直接采样场景颜色；焦散改为对水下颜色做轻微调制。
-5. **渲染管线深度修复（`pipeline.ts`）**：`beautyRT` 的背景 / 深度重建材质改为 `depthTest: true, depthFunc: AlwaysDepth, depthWrite: true`，使 `gl_FragDepth = sceneRT 深度` 真正写入深度缓冲。effects 通道的水面、瀑布水帘、水雾、水花、光柱、粒子与调试叠加层随即恢复正确的遮挡关系：前景的岩石、芦苇、香蒲、倒木会挡住身后的水面，水下部分仍被水覆盖。该修复同时让瀑布水潭 effects 通道从 2.66ms 降到约 2.34ms（被遮挡的重复片元被提前丢弃）。
-6. **Water Debug Mode（默认关闭）**：`G` 键 / `?debug=water` / `__forest.setWaterDebug(true)` 开启，通过管线 `debugLayer = 3` 在 effects 通道叠加：
-   - 黄色：水体网格线框；青色：水域边界线；绿色：水面顶点法线；
-   - 蓝色：边界外侧地形高度探针（水面高度 → 地形高度）；
-   - 品红：瀑布出口与流向箭头/中心线；白色：水潭出口扇区标记；
-   - 红色（闪烁）：审计发现的水面压陆 / 边界悬空位置；
-   - 左下角信息面板列出审计结论与各水体的顶点/三角形/边界顶点数。
-
-### 5.3 自动审计（每次启动执行，结果可在控制台与调试接口查看）
-
-`water.audit()` 与 `waterfall.audit()` 在启动时自动运行并打印 `[WaterBoundary]` 日志：
-
-| 检查项 | 判定 | 当前结果 |
-| --- | --- | --- |
-| `water-over-land` | 水面内部顶点（`aShore > 0.3`）处地形高于水面 > 0.12m（水盖住陆地） | 0 |
-| `edge-floating` | 边界裙边顶点处地形低于裙边 > 0.06m（水边悬空） | 0 |
-| `edge-buried` | 裙边埋入地形 > 0.85m（边界失真） | 0 |
-| `sheet-in-rock` | 水帘顶点处地形高于该点 0.35m 以上（嵌入岩壁） | 0 |
-| `fall-outside-pool` | 水帘底部一行越出水潭水面范围或高于潭面（落点错位） | 0 |
-
-审计口径：河道位于水潭边界内的顶点由着色器裁掉（归水潭负责），水潭出口扇区的裙边跨在河道上方（归河道负责），均不计为问题。当前运行结果：**全部通过，0 处问题**（`__forest.getWaterAudit()`）。
-
----
-
-## 六、沉浸感 2.0 升级（风 / 草 / 树 / 水 / 声音 / 天气 / 联动）
-
-> 本阶段**不改动**地图、地形高度、水体边界（Water Boundary System）、流式 Chunk 与三级 LOD 架构，在既有系统上完成“生命力”升级：新增 `src/world/environment.ts` 的 **EnvironmentController** 统一产生风场 / 天气 / 玩家交互状态并写入 `src/world/envUniforms.ts` 的共享 uniform，草地、树木、水面、瀑布、雨丝、粒子与音频全部读取同一份状态，实现统一的视听联动。
-
-### 6.1 统一环境控制器与 3D Wind System（草地风场重构版）
-
-- **EnvironmentController**（`src/world/environment.ts`）：WindSystem + WeatherSystem + 玩家交互（推草力、涟漪环、瀑布接近度、区域风力采样），每帧只做标量运算 + 至多 3 条局地阵风的打包，CPU Update 维持在 0.45–0.77ms。
-- **风力分级**：有效风力 `strength ∈ [0, 1.6]`，分为 **微风**（<0.36）、**和风**（0.36–0.78）、**强风**（>0.78）、**阵风**（阵风包络 >0.28 且 strength >0.68）。
-  - 基准风：多周期正弦慢变（0.10–0.95，周期 ~17–170s），雨天略增强；
-  - 全局阵风：间隔 8–19s，持续 3.8–7s，attack/hold/release 包络 + 内部脉动，幅度 0.42–1.0；
-  - 风向：多周期缓慢漂移（最大角速度约 0.02rad/s），单位向量 `uWindDir` 连续变化，**不会瞬间切换**；
-  - 行进风浪：`uWindWave` 沿风向以 `3.2 + 7.8×strength` m/s 推进，波长 ~34m（28–40m 慢变）；
-  - **区域风力纹理** 64×64（缓存的 `wind-region-map`）：R 通道 = 区域风力倍率（草甸 / 山谷 / 瀑布台地 / 河面 1.1–1.4，密林 / 丛林 0.7–0.85）、G/B 通道 = 可平铺周期噪声（用于风浪相位扭曲与斑块包络，顶点着色器 1 次纹理采样替代逐顶点值噪声 ALU）。
-- **3D 风场（多层叠加，禁止单一全局 `sin(time)`）**：
-  1. **基础风场**：`uWindBase / uWindDir / uWindSway + envRegionWind(xz)`，空间上随区域与噪声平滑变化；
-  2. **中尺度风波 `envWaveField(xz)`**：两组不同方向（主风向 / 偏转 +37°）、不同波长（1× / 1.72×）、不同速度（1× / 1.43×）的行进波沿各自方向传播，叠加区域噪声相位扭曲（G 通道）与斑块包络（B 通道）——不同位置波峰不同时到达；乔木 / 针叶使用单波 + 斑块版本 `envWaveField1`，柔叶 / 草使用双波版本；
-  3. **局地阵风 `envLocalGust(xz)`**：最多 3 条同时存在的阵风前沿（活跃阵风紧凑打包在 `uGustA/B[0..uGustCount-1]`），每条有独立起点 `(ox,oz)`、传播方向 `(dx,dz)`、速度 7.5–12 m/s、寿命 2.6–4.5s（起始渐强 → 峰值 → 衰减时间包络）、半径 7.5–16m、前沿宽度 4.6–8.8m、峰值 0.34–1.16（随风力等级 / 天气变化，按 3.2–8.2s 间隔随机生成，目标点位于镜头前方 5–13m 的草地）；空间包络 = 前沿前方 2.4w 渐起 → 峰值 → 后方 3w 拖尾恢复，并输出「恢复区包络 rear」供草叶做阻尼回摆。阵风生成时 `envT=0`、结束时 `envT=0`，不会瞬移跳变。
-  - 全局 `uWindGust = clamp(globalGust + 0.32 × localPeak, 0, 1.35)`：乔木 / 针叶 / 落叶 / 花粉 / 风声 / HUD 随局地阵风同步增强；草地与柔叶（花 / 蕨 / 灌木 / 芦苇）在着色器中再按空间包络逐顶点采样 `envLocalGust`，从而看到阵风前沿自远及近依次扫过。
-- 共享 uniform：`envUniforms`（`uTime / uWindDir / uWindStrength / uWindBase / uWindGust / uWindWave / uWindWaveLen / uWindSway / uWindRegionTex / uGustA[3] / uGustB[3] / uGustCount / uWeather* / uWetness / uSunDim / uPlayerPos / uPlayerVel / uPlayerBend / uPlayerRipple0-2 / uFallsProximity`）。
-
-### 6.2 草地风吹草动系统重构（自然风吹草动）
-
-> 专项重构：不再是“整片草地统一方向 / 频率 / 幅度的正弦摇晃”，而是 **3D 风场（基础风 + 多尺度行进波 + 局地阵风前沿 + 噪声）+ 每片草独立运动参数 + 悬臂式柔软草叶顶点动画 + 弹性恢复**。完整算法见 6.1 与下文的 Shader 公式；几何顶点属性与流式合并已扩展（见 6.2.4）。
-
-#### 6.2.1 草叶柔软弯曲（`envGrassMotion`，`src/vegetation/materials.ts`）
-
-- **根部固定**：顶点属性 `aWind`（根部 0 → 中部较小 → 草尖 1，几何按 `t^1.5` 烘焙）。`w ≤ 0.001` 直接返回零位移，根部顶点绝不移动；法线 / 玩家推草 / 阵风都乘以高度权重。
-- **悬臂式弯曲剖面**：位移乘以 `prof = w * (0.5 + 0.5w)` —— 根部 0、中下部缓、中上部明显、草尖最大（不是整片草叶刚体旋转）。
-- **多层运动叠加**（每层各有独立相位 / 频率，并随每片草的响应速度 `resp` 滞后）：
-  1. 整体缓慢倾斜：`uWindDir × (power·0.5 + 0.1) × (0.5 + lean0·0.25)` + 每片草的初始随机倾斜 `leanVec`（方向 = `lean0·2π + 相位`）；
-  2. 中尺度风波摆动：`sway1 = sin(ts·0.97 + a1 − lag·0.8)`，草毯 / 中远景只保留单频，近景草簇叠加 `sway2 = sin(ts·1.72 + a2 − lag·1.2)`，`lag = (1 − resp)×1.5` 体现柔软滞后；
-  3. 局地阵风伏低：`gustBend = (localGust·1.42 + uWindGust·field·0.5)·(0.76 + 0.24·resp)`，沿阵风方向 `lg.xy × gustBend` 弯曲；`power` 与 `field` 越高摆幅越大；
-  4. 阵风过境回弹（惯性 / 缓慢恢复）：`recOsc = sin(uTime·(2.5 + 2.1·recov) + phase·7π) × rear × (0.55 + 0.55·recov)`，`rear` 是阵风前沿刚经过后的拖尾包络，叠加在风向位移上形成阻尼回摆；每片草的 `recov` 不同 → 恢复节奏不同；
-  5. 草尖细颤：`flutterV = sin(ts·5.6 + …) × (0.3 + 0.7·field) × (0.45 + 1.1·w²)`，沿侧向偏移，越靠草尖越明显；竖直细颤复用 `flutterV`（不额外算 sin）；
-  6. **强风伏低**：水平弯曲量 `d2 = |bendXZ|²` 转化为高度下降 `drop = min(d2 / (2·max(H, 0.16)·1.35), 0.72·H·w)`，阵风时草叶整体压低（近似保持叶长），`drop ≤ 0.72·H·w` 保证草尖不会穿过地面。
-- **响应 / 恢复速度**：`resp` 越大反应越快、滞后越小；`recov` 越大回弹频率越高；阵风结束后位移归零、按各自节奏回正，不会瞬移。
-
-#### 6.2.2 每片草 / 每片叶独立参数（`aGust` / `aFlex` 顶点属性）
-
-`src/vegetation/geometry.ts` 的 `GeoBuilder.enableBladeVars()/setBlade()` 在生成草 / 花 / 蕨 / 灌木 / 芦苇几何时写入、`streaming.ts` 合并 Chunk 时一并拷贝（非草地材质无此属性则不生成）：
-
-| 属性 | 分量 | 含义 | 烘焙范围（`undergrowth.ts` `pickBlade`） |
-| --- | --- | --- | --- |
-| `aGust` (vec4) | x | 相位 0..1 | 每片草 / 每张草毯卡片 / 每片羽叶 / 每根花茎 / 每根枝条随机 |
-| | y | 摆动频率倍率 | 短草 ~1.1–1.42（高频），高草 ~0.74–1.0（低频大摆），宽叶 ×1.06 |
-| | z | 摆动幅度倍率 | 短草 0.6–0.95，高草 1.0–1.5，花 / 蕨 1.0–1.5，灌木外围 > 中心 |
-| | w | 草叶 / 叶片高度（米） | 用于伏低高度换算；0 表示无参数（着色器回落到位置哈希默认值） |
-| `aFlex` (vec4) | x | 初始倾斜 0..1 | 每片草随机 0–0.24（初始姿态各不相同） |
-| | y | 响应速度 | 短草 0.8–1.16，高草 0.72–0.95，花头 ×0.52–0.68（延迟），蕨 0.82–1.02，灌木中心慢 / 外围快 |
-| | z | 弹性恢复速度 | 0.66–1.35，每片草不同 |
-| | w | 草叶宽度（米） | 记录实际叶宽 |
-
-- 同一丛草内相邻草叶各自采样略有偏移的风场位置 `sw = wp.xz + (cos ph, sin ph)·0.17`，相位 / 频率 / 幅度 / 倾斜全部独立，**禁止所有草叶共用同一组运动参数**。
-- 合并后草 / 花 / 蕨 / 灌木 / 芦苇网格共 73 个带属性 Mesh、约 108 万顶点（smoke 测试检查相位种类 ≥30、跨度 >0.8）。
-
-#### 6.2.3 不同植物不同响应
-
-| 植物 | 模式 | 行为 |
-| --- | --- | --- |
-| 短草（grass-a/b/low/wide、dry-grass） | `grass` | 根部固定；高频小幅细颤，对轻风敏感；强风时沿风向伏低 |
-| 高草（grass-tall 带草穗） | `grass` | 低频大摆（`freq 0.72–0.95`、`amp 1.2–1.5`），阵风时草穗明显伏低，草叶 4 段悬臂弯曲 |
-| 草毯卡片（grass-carpet） | `grass`（8 顶点）+ LOD1 低成本变体 `grassCardFar` | LOD0 完整双波 + 局地阵风 + 回弹；LOD1 稀疏草毯使用单波 + 无双波 / 无阵风循环的廉价风场 |
-| 野花（6 种花朵、羽扇豆） | 柔叶 `bladeKind=1` | 花茎独立相位柔软摆动；花头顶点 `resp × 0.52–0.68`、`amp × 1.06–1.24` → 花头相对花茎存在延迟与回弹，不同花不同步 |
-| 蕨类（林地蕨 + 树干旁蕨） | 柔叶 `bladeKind=2`（`varied`） | 每片羽状复叶一条独立相位，叶片末端 aWind 权重大 → 末端摆幅更大；叠加叶尖高频颤动与局地阵风 |
-| 灌木（橡叶 / 阔叶） | 柔叶 `bladeKind=3`（`varied`） | 每张枝叶卡片独立相位 / 方向；外围枝叶 `aWind` 高、幅度倍率大，中心枝干权重低保持稳定；次级侧摆 ×1.45 形成多方向摆动 |
-| 芦苇 / 香蒲 | 柔叶 `bladeKind=0`（`varied`） | 低频大摆（`freq 0.66–0.92`、`amp 1.1–1.42`），顶端蒲棒独立响应，阵风伏低 + 回弹 |
-| 树冠 / 针叶 / 藤 / 芭蕉 / 竹 | 通用 `envPlantMotion` / `envConiferMotion` | 与草地共用同一 `uWindDir / uWindBase / uWindGust / uWindWave / 区域纹理`：单波 + 斑块行进（`envWaveField1`）、主摆 + 次级侧摆 + 叶片细颤；`uWindGust` 含局地阵风分量，阵风时整片森林随之起伏（不逐顶点循环采样阵风，节省开销） |
-| 花 / 蕨 / 灌木 / 芦苇 / 草 | 近远景分级 | 草地：近景（<42m）完整风场 + 局地阵风 + 双频；中远景退化为单波 + 单频（`farK=1`）；LOD1 草毯用 `cheap` 材质（1 次 sin）；柔叶阵风采样限制 52m；全场景无逐帧 CPU 遍历每片草，全部在 GPU 顶点着色器完成 |
-
-#### 6.2.4 玩家交互与视觉质量
-
-- **玩家推草**：1.75m 局部半径（距离平方提前剔除），沿 `uPlayerBend`（平滑后的移动方向 × 速度）将草 / 花 / 芦苇 / 蕨 / 灌木 / 芭蕉推开，越高（`aWind`）倾斜越大；玩家停下后 `uPlayerBend` 以 ~0.6s 时间常数衰减回正（`EnvironmentController` CPU 每帧一次标量插值）。
-- **不穿地 / 不滑动**：根部 `w=0` 位移恒为 0；草尖下降被限制在 `0.72·H·w` 以内；所有运动是 `uTime` 与平滑 uniform 的连续函数，无随机抖动 / 无屏幕空间噪声闪烁。
-- **草地细节**：5 种草簇变体（普通绿草 ×2、高草带穗、贴地矮草、偏干宽叶草，每丛 4–7 叶、多色阶）+ 交叉草毯、簇状疏密、河岸湿润深色、贴地落叶 / 枯草 / 小灌木 / 早花；草约 4.4 万（草簇 1.48 万 + 草毯 2.9 万 + 枯草 1300）。
-- 实测验证（无头 Playwright + 像素差分）：普通风下相邻两帧（~0.5s）8×4 网格平均像素差在 **1.3–16.1** 之间大幅波动（不同区域相位 / 幅度明显不同步）；固定相机下「无阵风 vs 静止阵风带」A/B 差分网格左侧（阵风带内）13–20、右侧（带外）2.4–11，证明阵风影响被严格限制在空间前沿范围内；阵风序列中 `localGust` 包络 0.51 → 1.0 → 1.0 → 0.83 → 0.55 → 0.24 → 0.03 → 0，草地相应伏低后回正（截图 `docs/previews/14-grass-breeze.png`、`15-grass-gust.png`）。
-
-#### 6.2.5 实际运行验收记录（启动游戏逐项观察 + 像素差分）
-
-| # | 验收场景 | 观察结果 | 客观数据（相邻帧像素差 / 状态） |
-| --- | --- | --- | --- |
-| 1 | 微风状态下近景草地（`setWind(0.18)`，俯视 -0.42） | 草叶轻缓摆动、幅度很小，没有整体同步摇晃；近处高草穗与矮草动作各异 | `localGust=0`，两帧 8×4 网格平均差 1.2–14.0（右侧稀疏处低、左侧高草区略高），帧率 60 |
-| 2 | 普通风状态下大面积草地（`setWind(0.52)`，平视） | 草甸呈连续但错落的波浪，不同地块起伏时间不同；远景草地更平缓 | 8×4 网格差 1.3–15.9（非均匀分布），帧率 60 |
-| 3 | 阵风从远处经过近景（26m 外生成，8.5m/s 沿视线朝相机推进，寿命 4.6s） | 画面远端草首先伏低，随后波带逐排推进到中景 / 近景；经过后草叶带阻尼回摆恢复 | 连续帧 6×3 差分网格：前两帧最远一排 37.2 → 17.9 → 15.4，近处一排由 3–7 逐步升至 13–14；`localGust` 0.81 → 1.10 → 1.09，`gustCount=1`，帧率 59–60 |
-| 4 | 摄像机沿草地横向移动（按住 D 穿越草地） | 镜头旁的草被沿移动方向推开、越高越斜；停下后草叶逐渐回正 | `uPlayerBend = [4.42, 0.55, −1.25]`（移动中）→ `[1.68, 0.21, −0.48]`（停步 0.18s）→ `[0, 0, 0]`（1.7s 后）；移动→停止→恢复差分均值 21.4 → 20.4 → 8.2 |
-| 5 | 低视角观察草尖（离地约 0.6m） | 草叶从固定根部平顺弯曲到草尖，阵风时草穗明显倒伏但根不移动、不穿地、无折角 | 微风 vs 阵风差分均值 8.34，草尖带所在行 15.8–23.9；对照截图 `14-grass-breeze.png`、`15-grass-gust.png` |
-| 6 | 高视角观察整片草地（河畔高处俯视） | 草甸、河岸与林缘的草丛/草毯形成错落的动态斑块，河流边界正常，无整片同步摆动 | 普通风两帧 8×4 差分 1.9–12.5；叠加阵风带后带内区域升至 7.6–15.4，帧率 60 |
-| 7 | 不同密度草地区域之间的过渡（草甸→林缘） | 草甸（草簇 + 草毯密）到稀疏林下（仅少量草簇/蕨/灌木）密度与运动幅度自然递减，LOD1 稀疏草毯使用简化风场无跳变 | 8×4 网格差 1.4–8.7；切块加载 `pendingBuilds=0`，无报错 |
-| 8 | 野花 / 芦苇 / 蕨 / 灌木（河岸机位） | 花茎与花头存在延迟摆动、芦苇整体低频大摆、蕨叶各自错开、阵风经过时逐个弯曲 | 普通风两帧差 2.0–24.0；叠加局地阵风后对应植被行 15–23；见 `acc_8_plants_*` 截图（已清理） |
-
-- 以上均在实际运行的无头 Chrome（dev 服务器 + 生产构建）中完成：`scripts/smoke.mjs` 33/33 通过，无控制台错误 / 无着色器警告；误报检查（低机位右侧浅色块）确认为近处巨石，并非草地渲染异常。
-
-### 6.3 树木与森林动态系统
-
-- **树种差异**：树干轻微弹性摆动（aWind 按高度平方 0→1），主枝 / 分叉独立次级摆动（独立相位与更高频率），树冠大幅主摆 + 次级侧摆 + 竖直细颤，叶片沿法线微颤；阔叶（橡 / 枫 / 阔叶，`stiff 0.75–0.82`、大幅）与针叶（松 / 杉，`stiff 1.25–1.32`、硬挺高频小幅）反馈明显不同；阵风时树冠位移约 0.4–0.8m；每株相位由世界坐标哈希 / 多频决定，整片森林呈现层次不同的动态波浪。
-- **树叶细节**：阔叶 / 针叶片元加入**逆光透光**（视线朝太阳看叶片时呈暖黄绿半透明增亮）与**冠层内部明暗**（内层 / 下部更暗，外层与顶部更亮）；树皮 PBR / Lambert 加入世界坐标色斑、根部与朝上苔藓、湿润压暗及粗糙度变化；树皮与叶片颜色 / 明暗按实例与顶点色变化。
-- **森林生态细节**：树根苔藓 494 块、树干旁蕨类 387 株、倒木上表面苔藓 145 块与蘑菇 60 簇（68% 倒木有 1–2 簇粉 / 橙 / 奶白 / 棕褐小伞盖）；顺手修复了 `forest.ts` 枯木收集器同名不同几何的 bug（此前倒木 / 树桩 / 枯枝都被渲染成枯立木几何体），修复后倒木与蘑菇 / 苔藓位置正确。
-- 落叶由 `atmosphere.ts` 联动：风力越大活跃落叶比例越高（微风约 44/72 → 阵风全部活跃），水平漂移叠加 `uWindDir`（和风 ~1.1m/s、阵风 ~3.1m/s），雨天落速略增。
-
-### 6.4 水体质感 2.0（保持 Water Boundary System 不变）
-
-- **河流 / 水潭 / 溪流**（`water.ts`，仍为一套共享着色器与原有网格 / 边界，启动审计仍为 0 问题）：
-  - 3 层噪声法线（慢涌 / 主流 / 细纹）+ 沿程弯道流速起伏（`uFlowScale`：河流 1.0 / 水潭 0.22 / 溪流 1.3）+ 中心快近岸慢；
-  - 风纹：由 `uWindDir / uWindBase / uWindGust / uWindSway` 驱动世界空间细碎斜波；
-  - **岩石绕流**：启动时由 59 块水中 / 水边岩石一次性烘焙 512² 绕流图（R 扰动强度，GB 侧向排开方向，A 上下游偏置）；片元单次采样得到迎水面弓形波、侧向排开法线、岩石环泡沫与下游尾流条纹；
-  - 雨滴涟漪（`uWeatherRain>0.02` 才执行）：两尺度程序化环形涟漪 + 白沫闪烁，随距离淡出；
-  - **玩家涟漪**：3 个环形缓冲 `uPlayerRipple0-2`，半径 0.3+0.95·age 扩散、2.6s 内衰减，扰动法线并叠加短暂白沫；涉水脚步与入水水花由主循环 `env.triggerRipple()` 触发（仅改 uniform，不改几何）；
-  - 浅水更清透、深水更沉稳，反射 / 天空色随云量雨量变暗去饱和，落点泡沫拍打随雨量与 `uFallsProximity` 增强。
-- **瀑布**（`waterfall.ts`）：水帘 3 层不同速度 / 尺度的流动（慢主体 + 快速细流 + 高频飞沫）+ 高度分层（顶部清透、中段拉丝、底部脉动翻涌白沫）+ 顶点风化形变与风向偏移；水雾随风漂移（`uWindDir·(uWindBase·0.45+uWindGust·1.05)`），浓度随雨 / 雾 / 云 / 瀑布接近度最高增益约 +80%；240 个水花重新分布为「落点弧线 150 + 水帘中上段 50 + 落点外围大飞沫 40」并受风漂移；彩虹随雨雾增强、随云量减弱；瀑布周边岩石顶点色压暗偏冷青、材质更湿亮。
-- 实测：瀑布水潭 effects 通道 2.35ms（晴天）/ 约 2.9ms（小雨），河流 0.69ms。
-
-### 6.5 天气系统与光照联动
-
-| 天气 | cloud / rain / fog | 清晨 sunI / hemi / fogDensity / shaft / envI | 天空 / 雾色 | 画面 |
-| --- | --- | --- | --- | --- |
-| 晴朗 sunny | 0.14 / 0 / 0.02 | 5.59 / 0.77 / 0.00208 / 0.57 / 0.44 | 原时段天空（几乎不变） | 见 `docs/previews/10-weather-sunny-river.png` |
-| 多云 cloudy | 0.62 / 0 / 0.08 | 约 4.9 / 0.75 / 0.0024 / 0.43 / 0.41 | 略灰蓝去饱和 + 阴云灰幕 | `11-weather-cloudy-meadow.png` |
-| 轻雾 fog | 0.50 / 0 / 0.88 | 约 4.8 / 0.74 / 0.0043 / 0.18 / 0.40 | 地平线泛白、雾色冷灰、雾密度最高约 2.2–2.4× | `12-weather-fog-pool.png` |
-| 小雨 rain | 0.86 / 1.0 / 0.32 | 约 3.9 / 0.71 / 0.0039 / 0.05 / 0.32 | 阴云压暗 + 流动雨云斑驳、光柱关闭 | `13-weather-rain-pool.png` |
-
-- **平滑切换**：`setWeather` 使用 7.5–13.5s 平滑插值；自动调度器每 34–68s 按权重转移（晴→多云/雾/雨，多云→雨/晴，雨→多云/晴…），HUD 胶囊与 toast 提示；下雨时 `wetness` 以 0.07–0.19/s 累积到最高 0.95，雨停后以 0.03/s 缓慢变干。
-- **雨**：`weatherFx.ts` 1400 条相机环绕雨丝（1 个 draw call，顶点着色器完成下落 / 风斜 / mod 卷绕 / 屏幕展开；`uWeatherRain<0.012` 时整组隐藏零开销）；湖面雨滴涟漪（water.ts）、树叶 / 草地变深（`uWetness`）与雨声（audio.ts）同步；雨天蝴蝶 / 鸟群平滑避风、萤火虫与花粉减少、水雾增强。
-- **阳光**：光斑随风漂移（解析交叉波调制）；云量 / 雨 / 雾压暗并冷却太阳与天光、提升雾密度、降低环境反射与神光；`sky.ts` 引入 `baseState` 避免逐帧累积，切换时段后数值精确复原。
-- 雾天近景清晰度：雾密度提升限制在约 2.4× 以内，近景仍可读。
-
-### 6.6 环境音频 2.0（Audio Engine，纯程序化 WebAudio）
-
-`src/audio/audio.ts` 重写为分层、空间化、事件驱动引擎（`src/audio/ground.ts` 负责六类地表分类）：
-
-- **L1 森林底噪**：主风（带通 + 低通随风力开合）、阵风高频层、远处树叶摩擦层（随 gust 起伏）、极轻环境底噪。
-- **L2 鸟类**：14 个鸟种（鹟 / 云雀 / 雀 / 鸫 / 䴓 / 啄木鸟 / 鹦鹉 / 巨嘴鸟 / 树蛙 / 猫头鹰 / 鹰 / 翠鸟 / 雨燕 / 渡鸦）、8 种合成音色，按 7 个生态区域加权选种；清晨活跃、正午中等、黄昏稀少，雨 / 大风折减；每鸟种 4 变体 + 冷却 + 占用标记 + `lastVariant` 防重复，近 / 远距离（8–22m / 24–55m）与距离低通，偶发连奏。
-- **L3 昆虫**：蟋蟀（AM 脉冲 + 慢速声像摆动，黄昏 / 清晨）、蝉鸣（白噪窄带 + AM，正午）、林间细昆虫，随昼夜 / 天气 / 区域调节。
-- **L4 随机事件**：树枝断裂、落叶沙沙、翅膀拍动、远处动物移动、鸟群齐鸣（2–3 只不同变体错开）、蛙鸣；按区域 / 时段 / 风 / 雨加权，带冷却、避免连续同类，one-shot 并发 ≤6、鸟类 ≤3。
-- **Audio Event Scheduler**：dt 驱动（无 `setInterval` 机械节拍），变体池 + 随机音高 / 音量 / 声像 + 冷却 + 加权选择，持续声部预建节点池（one-shot 8 / 脚步 4 / 雨滴 4），每帧只做标量运算与少量 `setTargetAtTime`。
-- **3D 空间音频**：WebAudio Listener 约 30Hz 跟随相机；瀑布 3 层 HRTF Panner（远 ref18 低频宽广 / 中 ref8.5 轰鸣 / 近 ref3.2 水花细节）；河流 10 段 equalpower Panner（浅滩高频细碎 / 深水低沉 / 急流与礁石起泡，按河段特性区分）；鸟 / 昆虫 / 随机事件在世界空间 8–60m 随机位置发声。
-- **遮挡**：约 6.7Hz 用 `heightAt` 对听者→瀑布 / 河段连线采样 6 点，被地形挡住时平滑驱动低通（16k→~1.1kHz）与增益（×0.52），绕过岩石时声音自然变化。
-- **雨声**：雨幕噪声 + 打叶层 + 随机雨滴 tick，随 `uWeatherRain` 平滑起落。
-- **六类地表脚步**（`classifyGround`）：`grass` 柔软踩草、`tallgrass` 草叶摩擦、`wetgrass` 湿润草地（近水 / 雨天 / 潮湿）、`dirt` 泥土闷响、`stone` 石头清脆、`water` 浅水踩水（入水瞬间大水花）；位移累计驱动步频（走 ~0.52s/步、跑 ~0.33s/步），每类多变体随机音高音量与左右交替。
-- 诊断：`__forest.audio.getState()` 返回 wind/river/waterfall/rainLevel/crickets/cicada/birds/events/steps/splashes/lastBird/lastFoot/ground/activeVoices/occlusion 等字段；`__forest.audio.getLevels()` 保留兼容。
-
-### 6.7 视听联动（同一份 EnvironmentState 驱动）
-
-- **风力增强 / 阵风**：草地摆幅与草浪增大 → 树冠与枝叶摆动加剧 → 落叶飘落概率与水平漂移增大 → 风声 / 树叶摩擦声增强 → 水面风纹更明显 → 雨丝随风倾斜。
-- **靠近瀑布**：水雾浓度与尺寸增强、瀑布落点泡沫拍打增强、水花更丰富、瀑布三层声音（尤其近处细节层）增强、周围岩石湿润感与 `uFallsProximity` 一致。
-- **下雨**：雨丝出现 → 水面雨滴涟漪 → 草地 / 地面变深 → 水雾增强、光柱与神光减弱、天色灰暗 → 雨声起、鸟鸣与蝴蝶减少 → 瀑布声环境略变闷。
-- **玩家**：移动推开草丛（沿移动方向、越高越斜）→ 涉水产生逐渐扩散的涟漪与入水水花 → 脚步按地表类型与速度触发对应音效与步频。
-- **时段**：清晨鸟鸣最盛、正午蝉鸣、黄昏蟋蟀与萤火虫（与既有光照、天文、粒子系统一致）。
-
-### 6.8 新增快捷键与调试
-
-- `B`：循环切换天气（晴朗 → 多云 → 轻雾 → 小雨，平滑过渡）；`V`：召唤一阵强风；顶部胶囊显示当前天气 + 风力等级（圆点随微风 / 和风 / 强风 / 阵风变色）。
-- URL 参数：`?weather=sunny|cloudy|fog|rain`、`?wind=gust`。
-
-## 七、动态加载架构（Forest Streaming System）
-
-`src/world/streaming.ts` 的 `StreamingSystem` 用**唯一一套流式系统**管理树木、倒木、岩石、草丛、野花、蕨类、灌木、芦苇、芭蕉、竹子等全部可加载景物：
-
-- **空间划分**：世界 `[-256, 256]²` 划分为 **64m × 64m 的 8×8 = 64 个 Chunk**。每个 Chunk 记录自身包围盒、到相机的最近水平距离 `nearDist`、视野点积 `viewDot`、是否在视锥内。
-- **收集与懒烘焙**：启动时各模块（`forest.ts` / `rocks.ts` / `undergrowth.ts`）只通过 `registerCollector` / `addCollectorBulk` 向对应 Chunk 追加紧凑数组（每实例 16 个矩阵元素 + 3 个颜色分量），**不创建任何 GPU 资源**；当 Chunk 首次需要某个 LOD 时，才把该 LOD 的收集器按材质合并成「每材质一个合并 Mesh」（手写顶点变换合并：位置、近似法线变换、顶点色×实例色、uv、`aWind`、索引），真正把数千个实例压成每 Chunk 几个 draw call。
-- **视角驱动**：
-  - 距离决定 LOD 档位（带迟滞，避免在阈值附近抖动）；
-  - **视锥剔除** + `viewDot` 判断：仅当 Chunk 在视锥内、或在前方（`viewDot > 0.15` 且距离 ≤ 195m）时才预加载 LOD2；背后的 Chunk 不构建远景；
-  - 即将进入视野的 Chunk 以更低分数排队预加载（前方 -12、视锥内 -22 的优先级加成）；LOD0 在 50m 内且不在背后时提前预构建；
-  - 任务按 `score = nearDist + 权重 + 视野加成` 排序，**每帧最多构建 3 个任务**且受 `buildBudgetMs = 2.4ms` 时间预算约束；若上一帧构建超过 6ms，本帧只处理 1 个任务。
-- **释放与回收**：LOD0 距离 > 62m、LOD1 > 140m、LOD2 > 285m（或不在视野且 > 140m）时 `disposePayload()` 释放几何体与 Chunk 级淡入淡出材质克隆；构建上限（LOD2 270m、LOD1 116m、LOD0 50m）低于释放阈值，形成迟滞带，**不会在边界反复销毁/重建**。
-- **不因转动镜头反复重建**：`viewDot`/视锥只影响**预加载优先级**与"是否新建"，已加载且在保留距离内的 LOD 不会因转身被释放；释放只看距离。实测静止 2 秒内 `buildsTotal` 与 `disposalsTotal` 不再增长、`pendingBuilds = 0`（修复前因 `target=-1` 误判为 `target<=1` 导致每帧销毁并重建同一 Chunk）。
-- **LOD2 Impostor 图集（`src/world/impostor.ts`）**：启动时用真实近景树几何体 + 受光材质（albedo）在正交相机下渲染 8 个变体（橡/枫/松/杉 × 2）到 1024×768 HalfFloat 图集（4×2 格，每格 256×384）并缓存；LOD2 把每棵树烘焙成两张交叉四边形（alphaTest 丢弃、顶点色 = 树冠色、`aWind` 随风摆动、片元 Bayer 4×4 抖动淡入淡出）。
-
-### LOD 切换距离
-
-距离均为**相机到 Chunk 包围盒的最近水平距离**（米）：
-
-| 档位 | 进入（提升到该档） | 退出（迟滞） | 资源保留上限 |
-| --- | --- | --- | --- |
-| **LOD0** | ≤ 42（预构建 ≤ 50 且 `viewDot > -0.15`） | ≤ 49 仍保持 LOD0 | 62m 释放 |
-| **LOD1** | ≤ 108（预构建 ≤ 116） | ≤ 118 仍保持 LOD1 | 140m 释放 |
-| **LOD2** | 视锥内或前方（`viewDot>0.15`）且 ≤ 195 预加载；构建上限 270 | — | 285m 释放（背后且 > 140m 提前释放） |
-
-### 三级 LOD 内容
-
-| 档位 | 内容 | 材质与开销 |
-| --- | --- | --- |
-| **LOD0（近景）** | 完整近景树（杆 + 多层枝叶卡片）、枯木/树桩/倒木、巨石（PBR）、全部草丛/野花/蕨/灌木/芦苇/芭蕉/竹；每材质合并 | 高面数、Lambert 植被（带风场与淡入抖动）、PBR 仅用于巨石/岩石；投射且接收阴影；动态水、草摆、光斑完整 |
-| **LOD1（中景）** | 稀疏远景树冠（`farCanopy` / 针叶专用轻量 Shader）、`barkFar` 树干、`rockMidMat` Lambert 巨石、每 3 丛取 1 的稀疏草毯、合并的大植物（灌木/芭蕉/竹/芦苇） | 低面数合并、Lambert / 轻量 Shader、无阴影、不参与平面反射（Layer 2） |
-| **LOD2（远景）** | Impostor 交叉卡片树（图集采样）+ 合并森林轮廓 | 单网格每 Chunk、`MeshLambertMaterial` + 贴图，Bayer 抖动淡入，无阴影，Layer 2，关闭动态细节 |
-
-### LOD 平滑过渡
-
-- 每个 Chunk 每个 LOD 的材质克隆都带 `uFade` uniform（`makeFadeVariant`：Lambert/Standard 通过 `onBeforeCompile` 在片元用屏幕空间哈希抖动 `discard`；自定义 ShaderMaterial 同样注入；LOD2 图集材质用 Bayer 4×4 抖动）。
-- LOD 切换时开启 **0.32 秒交叉淡化**：旧档 `uFade: 1 → 0`、新档 `0 → 1`（smoothstep），两档同时可见，抖动图案互补从而平滑溶解，无明显跳变。过渡结束自动恢复 `uFade = 1`；某端资源被释放时立即结束过渡。
-
-### 统计（暴露在 `__forest.streaming.stats` 与 Performance HUD）
-
-`chunksVisible / chunksLoaded / chunksTotal`、`lod {lod0,lod1,lod2}`（当前活跃 LOD 下的对象数 = 树 + 枯木 + 巨石 + 古树/植被点）、`lodChunks {lod0,lod1,lod2}`、`pendingBuilds`、`buildsTotal`、`disposalsTotal`、`lastBuildMs`、`budgetMs`、`objectsLoaded`、`verticesLoaded`。
-
----
-
-## 八、光照与氛围
-
-- **三时段预设**（默认清晨）：清晨（低角度暖金太阳、冷色天光、蓝灰晨雾、柔和光柱）、正午（高角度明亮阳光、通透蓝天薄云）、黄昏（低角度橙红夕阳、紫粉天空、最亮萤火虫）。切换时所有参数（太阳方向/颜色/强度、半球光、曝光、雾色/雾密度、环境反射强度、体积光、光斑、粒子活跃度）在 ~1.6 秒内平滑插值。
-- **天空烘焙**：启动时把原高质量程序化天空（渐变、太阳、云、地平线雾）渲染到 512² HalfFloat CubeMap（三套预设各一张），`PMREMGenerator.fromCubemap` 生成环境贴图并缓存；运行时穹顶只做一次 `textureCube` 采样（opaque 通道天空成本从 ~6ms 降到 ~1ms）。
-- **补光**：`AmbientLight` + 半球光 + 烘焙环境贴图，补偿 Lambert 化植被在树荫下的暗部。
-- **阴影**：1024² PCF 平行光阴影，正交范围 ±48 米、near 15 / far 290，跟随相机前方 20 米。**按需刷新**：相机平移 > 2.6m、时段切换或 12 秒兜底才重绘（修复了每 0.9 秒强制重渲导致瀑布/水潭周期性 33ms 掉帧的问题）。
-- **平面反射**：仅在靠近水体且水体位于视野前方时启用（水潭：`poolGap < 34m && waterDot > -0.12`；河流：视野前方 22m 探测点距河 < 40m 且 `aheadDot > 0.05`）；镜头移动/转动时每 2 帧刷新一次（`reflectionInterval = 2`），镜头静止且镜面未变时**复用已有反射贴图**（每 30 帧兜底），反射缓冲 640×360（`quality=low` 时 448×252）。
-- **雾系统**：`FogExp2` 指数雾（清晨 0.0020 / 正午 0.0017 / 黄昏 0.0031），颜色随当前时段光照动态混合（horizon/midSky/太阳色）；所有植被 Lambert 材质、针叶/阔叶 Shader、Impostor、水面、瀑布、水雾、鸟群均接入同一雾参数；近景（< 25m）雾贡献 < 2%，保持清晰，中景逐渐泛灰，远景降对比并融入天空/山体背景，从而掩盖 LOD 切换与远景低模差异。**没有使用任何模糊/景深后处理来掩盖模型精度**；唯一后处理是全屏 8 步径向神光（仅太阳在视野内时执行）、4 邻域 HDR FXAA-lite、ACES 色调映射与调色。
-- **体积光**：3D 世界空间光柱（约 80 道实例化公告板，始终沿太阳方向重定向）+ 最终合成中的径向神光。
-
----
-
-## 九、技术实现
-
-### 技术栈
-- **Three.js 0.188**（WebGL2、InstancedMesh、WebGLRenderTarget、PMREMGenerator、CubeCamera）
-- **TypeScript 5**（严格模式）、**Vite 6**、**GLSL**、**WebAudio**（纯程序化环境音）、**Canvas 2D**（启动时生成全部程序化贴图）
-
-### 目录结构
-
-```
-.
-├── index.html                  # 页面结构、加载/开始/暂停界面、HUD、Performance HUD 面板、帮助面板
-├── src
-│   ├── main.ts                 # 启动流程、主循环、反射/阴影调度、CPU/GPU 计时、调试接口
-│   ├── style.css               # 界面样式（含 .perf-panel 性能面板）
-│   ├── core
-│   │   ├── noise.ts            # 确定性随机、值噪声、fbm、山脊噪声
-│   │   └── pipeline.ts         # HDR 管线、按需反射、分通道统计、GPU 计时器（EXT_disjoint_timer_query_webgl2）
-│   ├── world
-│   │   ├── config.ts           # 世界尺度、生态权重、河流样条、水潭/瀑布参数、riverSurfaceY
-│   │   ├── heightfield.ts      # 地形高度场、水潭（过渡带只作用低地）、河道、溪流（堤岸 + 崖口溢流缺口）雕刻
-│   │   ├── terrain.ts          # 地形网格 + 宏观烘焙 Lambert 材质（细节贴图 + 动态光斑）
-│   │   ├── envUniforms.ts      # ★ 2.0：共享环境 uniform（风/天气/玩家交互/局地阵风数组）与 3D 风场 GLSL（多尺度行进波 / 局地阵风 / 区域纹理 G,B 噪声）
-│   │   ├── environment.ts      # ★ 2.0：EnvironmentController（基础风 + 全局阵风 + 局地传播阵风池 + 天气 + 玩家交互）
-│   │   ├── sky.ts              # 天空 CubeMap 烘焙、PMREM 环境贴图、三时段预设、setWeather 天气叠加
-│   │   ├── waterBounds.ts      # ★ Water Boundary System：水边线扫描、水潭边界表/纹理、穿模审计
-│   │   ├── waterTex.ts         # ★ 256² 可平铺水体噪声贴图（法线/泡沫/焦散）
-│   │   ├── water.ts            # ★ 水潭/河流/溪流网格生成、贴图化水面着色器、Water Debug Mode、audit()
-│   │   ├── waterfall.ts        # 贴壁水帘、水雾/水花/彩虹（噪声贴图化）、瀑布审计
-│   │   ├── impostor.ts         # ★ LOD2 树 Impostor 图集（4×2 HalfFloat）+ 交叉卡片着色器 + 淡入
-│   │   ├── streaming.ts        # ★ Forest Streaming System：64m Chunk、收集器、合并烘焙、LOD、淡入淡出、预算
-│   │   └── rocks.ts            # 岩石几何、瀑布岩壁（Lambert）、洞穴、巨石/卵石、WaterRock 导出与湿润暗化
-│   ├── vegetation
-│   │   ├── textures.ts         # 程序化贴图（含 alpha bleed）
-│   │   ├── materials.ts        # Lambert 化植被材质、风场注入、针叶 Shader、barkFar/lod2、makeFadeVariant
-│   │   ├── geometry.ts         # GeoBuilder、管状几何、样条工具
-│   │   ├── trees.ts            # 橡/枫/松/杉 8 变体（近景/远景）、枯木/树桩/倒木
-│   │   ├── ancient.ts          # 巨型古树
-│   │   ├── forest.ts           # 树木散布、碰撞体、向 StreamingSystem 注册 LOD0/LOD1/Impostor 树
-│   │   ├── undergrowth.ts      # 草丛/草毯/野花/蕨/灌木/芦苇/芭蕉/竹/睡莲（经 ChunkInstancer 进入流式）
-│   │   ├── instancer.ts        # 流式适配器：把各 ChunkInstancer 转成 StreamingSystem 收集器（含 LOD1 稀疏）
-│   │   └── vines.ts            # 树冠间藤蔓与垂藤帘
-│   ├── effects
-│   │   ├── atmosphere.ts       # 太阳光柱、萤火虫、花粉、蝴蝶、鸟群、落叶（随风 / 雨联动）
-│   │   └── weatherFx.ts        # ★ 2.0：相机环绕雨丝粒子（1400 实例，1 draw call）
-│   ├── player/{colliders,player}.ts  # 空间哈希碰撞、第一人称控制器
-│   ├── audio
-│   │   ├── audio.ts            # ★ 2.0：分层 / 空间化 / 事件驱动环境音频引擎
-│   │   └── ground.ts           # ★ 2.0：六类地表分类（脚步音色）
-│   └── ui/hud.ts               # HUD、小地图、区域提示、Performance HUD 更新
-├── scripts
-│   ├── smoke.mjs               # 端到端冒烟测试（26 项）
-│   └── perf-test.mjs           # 自动性能测试（7 个场景 → docs/perf-results.json）
-├── docs
-│   ├── previews/               # README 预览图（01–09）
-│   ├── perf-baseline.json      # 优化前基线实测
-│   └── perf-results.json       # 优化后最终实测
-├── pnpm-workspace.yaml         # allowBuilds: esbuild
-└── vite.config.ts / tsconfig.json
-```
-
-### 渲染管线（`src/core/pipeline.ts`，已移除 copyRT）
-
-所有渲染工作在**线性 HDR**（HalfFloat 渲染目标）中，最终统一色调映射：
-
-1. **平面反射（按需）**：镜像相机 + 斜裁剪近平面只渲染 Layer 0 到 `reflectionRT`；镜头静止时复用。
-2. **不透明主通道**：Layer 0（地形、天空、LOD0/LOD1 树木、岩石、古树、崖壁）+ Layer 2（LOD2 Impostor、林下 LOD1 大植物、会被剔除的远景层等）→ `sceneRT`（颜色 + DepthTexture）；需要时在此渲染阴影贴图。
-3. **背景 + 深度重建**：全屏四边形直接采样 `sceneRT.texture` 与 `sceneRT.depthTexture` 写入 `beautyRT` 并 `gl_FragDepth`（不再有颜色拷贝通道）。该材质必须保持 `depthTest: true`（`AlwaysDepth` + `depthWrite: true`），否则 WebGL 不会写入深度缓冲，effects 通道的遮挡会失效。
-4. **水体与透明特效通道（Layer 1）**：河流、水潭、溪流、瀑布水帘、水雾、水花、彩虹、光柱、萤火虫、花粉等叠加进 `beautyRT`，复用不透明深度做遮挡；调试模式额外渲染 Layer 3。
-5. **最终合成**：8 步径向神光（仅太阳可见时）→ 4 邻域 HDR FXAA-lite → ACES → 饱和度/冷暖分离调色 → 暗角 → 颗粒 → sRGB 输出。
-- 管线同时记录每通道 Draw Call / 三角形数 / CPU 提交耗时（`frameStats.passes`），并在启用时用 `EXT_disjoint_timer_query_webgl2` 采集每通道 GPU 耗时 EMA（只统计最近 2 帧实际执行过的通道）。
-
-### 其他关键实现
-- **风场**：`applyWind` 通过 `onBeforeCompile` 注入顶点位移（实例化与非实例化几何使用一致的相位）；针叶树冠为独立 ShaderMaterial（半球光 + 直射 + 透射 + 指数雾 + 淡入抖动）。
-- **alpha bleed**：透明叶片贴图把全透明像素 RGB 填充为叶片平均色，避免 mipmap 发白。
-- **碰撞**：`ColliderGrid` 8m 空间哈希；树干/古树/倒木/巨石/洞穴为圆形碰撞体；分轴检查陡坡与碰撞推出。
-
----
-
-## 十、性能优化
-
-### 10.1 优化手段
-
-| 类别 | 手段 |
-| --- | --- |
-| **GPU · 合并与实例化** | 全部植被/岩石/粒子实例化；流式系统把每个 64m Chunk 每材质合并为 1 个 Mesh（全图 draw calls 从 334–532 降到 79–157） |
-| **GPU · LOD 与剔除** | 三级 LOD + Impostor 图集；LOD1/LOD2 不参与阴影与平面反射（Layer 2）；视锥剔除 + 背后 Chunk 不构建；远处水雾/水花/彩虹按距离隐藏 |
-| **GPU · 材质降本** | 植被全部 Lambert 化；地形宏观烘焙 + Lambert 细节采样；天空烘焙 CubeMap（opaque 天空 ~6ms → ~1ms）；水体/瀑布/彩虹改用 256² 噪声贴图代替逐像素程序噪声（effects 通道瀑布水潭 7.2ms → 2.7ms）；针叶专用轻量 Shader |
-| **GPU · 阴影/反射节流** | 阴影 1024²、±48m，按需刷新（移动 > 2.6m / 切时段 / 12s 兜底）；反射 640×360、每 2 帧且仅近水/视野前方启用、静止复用；移除 copyRT 通道；最终合成 8 步神光 + 4 次采样的简化 FXAA |
-| **CPU · 流式与预算** | 不遍历全森林（每帧只遍历 64 个 Chunk 元数据）；实例数据懒烘焙，每帧构建预算 2.4ms / 最多 3 任务（重任务后限 1 个）；对象池/复用临时向量；水体不逐帧改网格；粒子运动全在 Shader；合并循环用 `Math.sqrt` 替代 `Math.hypot` |
-| **CPU · 更新耗时** | 实测每帧 JS 更新（输入、相机、天空 uniform、流式规划、水体 uniform、音频 proximity、HUD）仅 **0.46–0.75ms** |
-| **HUD 合成降本** | 去掉游戏内 HUD、区域提示条、Performance HUD 的 `backdrop-filter` 实时背景模糊（在无头/软件合成环境下实测占 3–4ms/帧，曾使带 HUD 的帧率从 60 降到 52–56 FPS），改用更实的半透明底色；小地图与罗盘文字按 10Hz 刷新；开始界面与加载界面保留毛玻璃效果 |
-| **自适应** | 默认像素比上限 1.35；`fpsSmooth < 31` 持续 2 秒时每 2 秒降 0.25（最低 1.0）；`?quality=low` 降低初始分辨率与反射缓冲 |
-
-### 10.2 优化前后对比（同一台机器、同一测试脚本、1440×900、DPR 1）
-
-| 场景 | 基线 FPS | 优化后 FPS | 基线帧时间均值 / p95 | 优化后帧时间均值 / p95 | 基线 Draw Calls | 优化后 Draw Calls | 基线三角形 | 优化后三角形 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 开阔草甸 | 12.2 | **60.1** | 81.69 / 116.6 ms | 16.64 / 16.7 ms | 532 | 155 | 3.98M | 1.00M |
-| 森林密集区 | 12.6 | **60.1** | 79.63 / 100.0 ms | 16.63 / 16.7 ms | 470 | 116 | 3.98M | 0.86M |
-| 河谷区域 | 15.2 | **60.2** | 65.68 / 83.4 ms | 16.60 / 16.7 ms | 359 | 79 | 3.54M | 0.86M |
-| 瀑布水潭 | 14.1 | **60.0** | 70.96 / 100.1 ms | 16.67 / 16.7 ms | 404 | 107 | 2.52M | 0.54M |
-| 原始丛林 | 13.8 | **58.8** | 72.26 / 100.0 ms | 17.02 / 16.8 ms | 531 | 99 | 4.41M | 0.95M |
-| 快速旋转视角 | 15.3 | **60.2** | 65.27 / 83.3 ms | 16.62 / 16.8 ms | 334 | 105 | 3.30M | 0.96M |
-| 连续移动加载 | 16.7 | **60.0** | 59.80 / 66.7 ms | 16.67 / 16.8 ms | 471 | 233 | 3.37M | 0.96M |
-
-- 基线 `docs/perf-baseline.json` 未采集 CPU/GPU 通道耗时（字段为 null）；优化后 `docs/perf-results.json` 记录完整 CPU/GPU/Chunk/LOD/粒子/内存数据。
-- 优化后每帧 CPU 更新耗时 0.55–0.83ms，Render CPU 提交约 3–5ms（`frameStats.passes`），GPU 通道合计 10.81–17.53ms；内存估算（JS 堆 + 纹理 + 几何 + 流式顶点）约 253–306MB（`memMB` 字段）。
-- 上表按性能测试脚本惯例隐藏了 HUD 以排除 DOM 合成干扰；**HUD 与 Performance HUD 同时打开时**，在生产构建上复测出生点草甸视角 60.0 FPS（GPU 13.72ms、CPU Update 0.61ms）与河谷视角 60.0 FPS（GPU 12.47ms、CPU Update 0.59ms），见 `docs/previews/09-performance-hud.png`。
-- GPU 通道明细（EMA ms，仅统计最近 2 帧实际执行的通道，镜头静止时反射复用不计入）：
-
-| 场景 | reflection | opaque | backdrop | effects | final | 合计 |
-| --- | --- | --- | --- | --- | --- | --- |
-| 开阔草甸 | – | 12.26 | 0.59 | 0.27 | 1.54 | 14.65 |
-| 森林密集区 | – | 12.65 | 0.60 | 0.12 | 1.67 | 15.03 |
-| 河谷区域 | –（静止复用） | 8.48 | 0.53 | 0.78 | 1.02 | 10.81 |
-| 瀑布水潭 | –（静止复用） | 7.95 | 0.48 | 2.34 | 2.18 | 12.94 |
-| 原始丛林 | – | 13.73 | 0.59 | 1.12 | 2.10 | 17.53 |
-| 快速旋转视角 | – | 11.29 | 0.54 | 0.15 | 1.49 | 13.46 |
-| 连续移动加载 | 1.39 | 8.72 | 0.56 | 1.03 | 1.49 | 13.19 |
-
-> 说明：反射在镜头移动/转动时才重绘（每 2 帧一次），静止时复用已有贴图，因此多数场景末帧的活跃通道里不含 reflection；连续移动场景包含 reflection 1.39ms。`effects` 在瀑布水潭为 2.34ms（水潭水面 + 3 层水帘 + 120 水雾 + 240 水花 + 彩虹 + 光柱等）。所有 pass 合计不包括窗口合成/垂直同步等待；原始丛林场景在本次运行中 GPU 合计 17.53ms、FPS 58.8、p99 33.3ms（偶发一次掉帧），其余场景均为 60Hz 垂直同步上限。
-
-### 10.3 实际测试设备与测试方法（专项优化阶段，7 场景）
-
-- **设备**：Mac（2018 款 13" MacBook Pro 级，**Intel Iris Plus Graphics 645** 核显，无独立显卡），**1440×900 视口、DPR 1**，Headless Chrome 159（`Google Chrome for Testing`），ANGLE Metal 后端，`EXT_disjoint_timer_query_webgl2` 可用。
-- **脚本**：`scripts/perf-test.mjs`，每个场景稳定 1.2s 后连续采样 4s 的 `requestAnimationFrame` 帧间隔，记录平均帧时间、p95/p99、FPS、Draw Calls、三角形、CPU 更新耗时、GPU 各通道 EMA、Chunk/LOD/粒子/内存；测试场景包括开阔草甸、森林密集区、河谷、瀑布水潭、原始丛林、快速旋转视角（2.2 rad/s 水平 + 俯仰摆动）、连续移动加载（沿 17 个路径点以 9 m/s 移动并持续触发 Chunk 加载/回收）。
-- **环境负载**：最终一次测试（写入 `docs/perf-results.json`，时间 2026-12-27T06:52Z）期间宿主机 1 分钟平均负载 4.28 → 3.80（已记录在 `hostLoadAvg1m` 字段）。开发过程中也曾在负载 6–13 时测试：同一场景会降到 42–56 FPS，说明结果对宿主机争抢敏感。
-
-### 10.4 尚未达到 50 FPS 的瓶颈与风险（专项优化阶段结论）
-
-> 以下为沉浸感 2.0 之前的 7 场景结论；**加入 2.0 全部内容后的最终 9 场景实测见 10.5**（结论仍成立且余量进一步收紧）。
-
-在上述设备与条件下，7 个测试场景实测 **58.8–60.2 FPS**（6 个场景达到 60Hz 垂直同步上限，原始丛林 58.8 FPS），**没有场景低于 50 FPS**。但仍存在以下瓶颈与未覆盖风险：
-
-1. **GPU 余量很小**：原始丛林本次运行 GPU 合计 17.53ms（略超 16.67ms 预算，FPS 58.8、p99 33.3ms 出现一次掉帧）、森林密集区 15.03ms，均已贴近 60Hz 帧预算；opaque 通道（合并植被 + 阴影贴图刷新帧）占 8.0–13.7ms。当宿主机有其他重负载进程时（开发过程中多次观察到系统 `ApplicationsStorageExtension` 占用 90–100% CPU、load average 9–13），同一场景会掉到 **42–56 FPS**。也就是说当前 60 FPS 依赖于没有其他程序争抢 GPU/CPU。
-2. **更高分辨率 / Retina 未实测**：全部实测仅在 1440×900、DPR 1 下完成。默认像素比上限 1.35（Retina 屏 DPR 2 时渲染像素数约为 1440×900 的 1.8 倍，opaque 与 final/effects 的片元开销近似线性增长），尚未在 2880×1800 或 DPR 1.35 下实测能否保持 50 FPS；自适应分辨率只在 `fpsSmooth < 31` 时降档，可能在 30–50 FPS 区间停留。
-3. **单块 Chunk 构建耗时**：修复 Chunk 反复重建 bug 后静止时 `pendingBuilds = 0`；但最重的 LOD0 Chunk 首次合并仍可能达到 ~6–15ms（单个任务不可拆分，时间预算只在任务之间检查）。已通过"重任务后每帧最多 1 个 + 预算 2.4ms"限制连续掉帧；在连续移动 9 m/s 的测试中 p95 为 16.7ms，未出现掉帧，但更快移动/瞬移时仍可能出现单帧 33ms。
-4. **瀑布水潭的透明叠加**：effects 通道 2.34ms（其中水潭水面约 0.9–1.2ms、水雾约 0.5ms、水帘/光柱/粒子约 0.6ms）；若未来提高分辨率或增加水雾数量，这里会先成为瓶颈。
-5. **反射**：近水且移动/转动时每 2 帧一次反射（约 1.3–2.3ms/次，已分摊到帧）；视野内河段较长且镜头持续移动时，开阔草甸/连续移动场景的 GPU 合计会因此上升到 15ms 左右。
-6. **其他浏览器/显卡未实测**：Firefox / Safari、NVIDIA / AMD / Apple Silicon 均未在本次交付中实测；测试环境为 Headless Chrome + Metal ANGLE，与有头浏览器的合成开销略有差异。
-7. **加载时间**：4.4–7.4 秒（含一次性水体边界扫描、8 变体 Impostor 烘焙、三张天空 CubeMap 烘焙、地形宏观色图烘焙）；加载在主线程同步完成，期间显示进度条，不阻塞进入后的探索。
-
-未经以上实测的数据不做任何"达到 50/60 FPS"的保证；上表所有数字均来自 `docs/perf-results.json`。
-
----
-
-### 10.5 沉浸感 2.0 最终性能实测（9 场景，含小雨与持续阵风）
-
-- **设备与条件**：同 10.3（Intel Iris Plus Graphics 645 / 1440×900 / DPR 1 / Headless Chrome 159 + ANGLE Metal / GPU 计时可用）；测试脚本 `pnpm perf`（每场景稳定 1.1s 后连续采样 4s）；本次最终运行（写入 `docs/perf-results.json`，时间 2026-12-27T13:00Z）期间宿主机 1 分钟平均负载 7.47 → 6.18（`hostLoadAvg1m`）。
-- **场景**：原 7 个 + `小雨河畔`（强制 `rain`，`rain=1 / wetness=0.95 / 粒子 2658`）+ `阵风森林`（持续召唤阵风，记录 `windStrength=1.18 / windGust=0.90 / level=gust`）。
-
-| 场景 | FPS | 帧时间均值 / p95 | CPU Update | GPU 合计 | Draw Calls | 三角形 | GPU 通道（ms） |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| 开阔草甸 | 60.1 | 16.63 / 16.8 | 0.56 ms | 14.06 | 163 | 0.86M | opaque 11.61 · backdrop 0.62 · effects 0.18 · final 1.65 |
-| 森林密集区 | 60.1 | 16.63 / 16.8 | 0.55 ms | 13.23 | 121 | 0.77M | opaque 11.10 · backdrop 0.55 · effects 0.11 · final 1.46 |
-| 河谷区域 | 60.2 | 16.60 / 16.8 | 0.53 ms | 10.18 | 84 | 0.71M | opaque 8.06 · backdrop 0.53 · effects 0.69 · final 0.90 |
-| 瀑布水潭 | 60.1 | 16.63 / 16.7 | 0.55 ms | 11.47 | 114 | 0.49M | opaque 7.73 · backdrop 0.50 · effects 2.35 · final 0.89 |
-| 原始丛林 | 60.2 | 16.61 / 16.8 | 0.53 ms | 15.32 | 106 | 0.83M | opaque 12.74 · backdrop 0.58 · effects 0.94 · final 1.06 |
-| 快速旋转视角 | 60.1 | 16.63 / 16.8 | 0.49 ms | 11.39 | 112 | 0.81M | opaque 9.49 · backdrop 0.54 · effects 0.12 · final 1.23 |
-| 连续移动加载 | 60.2 | 16.61 / 16.7 | 0.73 ms | 12.12 | 166 | 0.66M | opaque 7.25 · backdrop 0.53 · effects 1.36 · final 0.92 · reflection 2.06（每 2 帧） |
-| 小雨河畔（rain=1） | 60.2 | 16.61 / 16.7 | 0.52 ms | 10.70 | 84 | 0.71M | opaque 8.22 · backdrop 0.58 · effects 0.93 · final 0.97 |
-| 阵风森林（gust=0.90） | 56.0 | 17.87 / 33.3 | 0.70 ms | 17.83 | 121 | 0.77M | opaque 15.14 · backdrop 0.68 · effects 0.16 · final 1.86 |
-
-- **结论（实测）**：9 个场景全部 ≥ 50 FPS：8 个场景 60.1–60.2 FPS（60Hz 垂直同步上限），`阵风森林` 本次 56.0 FPS（p95 33.3ms，运行期间宿主机负载上升）；在另一次同代码运行中 `阵风森林` 为 60.2 FPS（GPU 16.28ms），说明该场景 GPU 已贴近 16.67ms 预算、对宿主机负载/温度最敏感。CPU Update 0.49–0.73ms（含 EnvironmentController、音频调度、流式规划与全部 uniform 写入），内存估算 233–272MB。
-- **2.0 集成期的性能回退与优化过程**（如实记录）：首次合并四位成员改动后，密林/丛林/水潭的 opaque 通道一度升至 14.5–22.6ms（FPS 44–56）。定位与修复：
-  1. 植被顶点着色器对所有叶片材质逐顶点做世界法线变换 + `normalize()` 并传 3 个 varying → 改为叶片法线微颤直接用局部 `objectNormal`、冠层明暗改用 `aWind` 权重，仅树皮苔藓保留世界法线（回退约 2–6ms，丛林 22.6 → 16.0ms）；
-  2. 灌木 / 竹叶 / 芭蕉大叶改为“简单湿润”片元路径（透光与冠层明暗保留在树冠与针叶上）；
-  3. 草簇叶片数与总量下调约 20–30%（草约 6.2 万 → 5.8 万）、草毯 4.3 万 → 3.2 万、蕨 2050 → 1600（草地风场重构后进一步降至草约 4.4 万，见 6.2.4 与 10.6）；
-  4. 地形全屏采样 6 次 → 4 次（去掉第三细节层；树影光斑由 2 次纹理采样改为 1 次纹理 + 解析交叉波）；
-  5. 最终合成神光 8 → 6 步，并仅在太阳位于屏幕范围内时才执行（背对太阳的视角 final 1.75 → 0.9–1.1ms）；
-  6. 瀑布崖壁由 PBR + envMap + bump 改为 Lambert（贴图 + 已烘焙的裂隙 / 湿润 / 苔藓顶点色），水潭 opaque 10.0 → 7.7ms；
-  7. 阴影刷新位移阈值 2.6 → 4.2m，减少移动时的阴影重绘频率。
-- **2.0 新增帧预算的分布**：音频调度（CPU）、天气与天空叠加（CPU/极少量片元）、雨丝（+0.04ms effects）、水面风纹 / 雨滴涟漪 / 岩石绕流 / 玩家涟漪（水潭 effects 2.34 → 2.35ms 晴天、约 2.9ms 雨天）、草地 / 树冠 / 叶片风动与透光（顶点 + 片元，随视角不同约 0.5–1.5ms）、新增植被实例（苔藓 / 蘑菇 / 落叶 / 枯草 / 树干蕨约 +5–6 draw call，大部分通过减量抵消）。
-- **仍存在的瓶颈与风险（2.0 后）**：
-  1. `阵风森林` / `原始丛林` / `森林密集区` 的 opaque 通道 11–15ms，GPU 合计 13–18ms，距 16.67ms 预算余量很小；宿主机有重负载（本次运行 load 6–7，开发期间曾达 30–50）时，密林场景会从 60 掉到 54–56 FPS，并出现 p95 33ms 的单帧掉帧（本次阵风森林即如此）。
-  2. 所有实测仍在 1440×900 DPR1、Headless Chrome + Intel 核显上完成；Retina（DPR 1.35 上限，像素约 1.8 倍）、独立显卡、其他浏览器未实测，不保证 50 FPS。
-  3. 最重 LOD0 Chunk 首次合并仍可能单帧耗时较长（预算只在任务间检查，未拆分单块）；瞬移或快速移动时偶发掉帧。
-  4. 音频无法在无头环境“试听”，增益 / 音色需真机人工确认；遮挡射线每 ~0.15s 对 10 段河流 + 3 层瀑布做 heightAt 采样（CPU 开销很小但存在）。
-  5. 新增装饰层（苔藓 / 蘑菇 / 落叶 / 枯草 / 树干蕨）数量已为性能减量；如继续增加需同时评估 opaque 通道。
-
-### 10.6 专项：草地风场重构后的性能实测（9 场景，对比 2.0 final）
-
-- 测试条件同 10.3 / 10.5（Intel Iris Plus Graphics 645、1440×900 DPR1、Headless Chrome 159 + ANGLE Metal、每场景 4s、`pnpm perf`）；重构后最终运行（写入 `docs/perf-results.json`，时间 2026-12-27T14:10Z，宿主机 1 分钟平均负载 5.29 → 5.69）；重构前数据取自 2.0 final 的 `docs/perf-results.json`（负载 7.47 → 6.18）。
-
-| 场景 | 重构前 FPS | 重构后 FPS | 重构后帧时间均值 / p95 | 重构后 CPU Update | 重构后 GPU 合计 | 重构后 opaque | 重构后 Draw Calls |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| 开阔草甸 | 60.1 | **60.2** | 16.60 / 16.7 ms | 0.77 ms | 13.24 ms | 11.11 ms | 162 |
-| 森林密集区 | 60.1 | **60.2** | 16.62 / 16.8 | 0.75 | 12.53 | 10.51 | 123 |
-| 河谷区域 | 60.2 | **60.1** | 16.63 / 16.7 | 0.45 | 10.60 | 8.52 | 86 |
-| 瀑布水潭 | 60.1 | **60.1** | 16.63 / 16.7 | 0.59 | 10.97 | 7.03 | 112 |
-| 原始丛林 | 60.2 | **60.0** | 16.67 / 16.7 | 0.54 | 13.54 | 11.30 | 104 |
-| 快速旋转视角 | 60.1 | **60.2** | 16.62 / 16.8 | 0.61 | 11.50 | 9.64 | 116 |
-| 连续移动加载 | 60.2 | **60.2** | 16.61 / 16.7 | 0.69 | 11.54 | 7.47 | 164 |
-| 小雨河畔（rain=1） | 60.2 | **60.2** | 16.60 / 16.7 | 0.58 | 10.22 | 7.96 | 86 |
-| 阵风森林（gust=0.90） | 56.0 | **60.2** | 16.61 / 16.7 | 0.52 | 13.08 | 11.05 | 123 |
-
-- 重构后 9 个场景全部达到 60.0–60.2 FPS（60Hz 垂直同步上限），p95 均为 16.7–16.8ms；`阵风森林` 由 56.0 → 60.2 FPS；opaque 7.03–11.30ms、GPU 合计 10.22–13.54ms、CPU Update 0.45–0.77ms。测试期间多条场景恰好有局地阵风前沿经过（`localGust` 0.29–1.10），帧率仍保持 60。
-- **重构期性能回退与优化过程（如实记录）**：首版统一风场 Shader（逐顶点多尺度噪声 + 3 条阵风循环 + 全材质无差别采样）使密林 / 丛林 opaque 升至 16–18ms、帧率降到 51–56 FPS。定量定位与修复：
-  1. 树冠 / 针叶不再逐顶点 `normalize` 世界法线（2.0 已完成）+ 本次去掉 `envBladeParams` 中的 `sin` 哈希（改算术哈希）、乔木竖直细颤与次级摆动复用相位（每顶点 sin 由 6 降到 4–5 个）；
-  2. 风浪相位 / 斑块噪声改用区域纹理 G/B 通道（1 次顶点纹理采样）替代逐顶点 4-hash 值噪声 ALU；
-  3. 活跃局地阵风紧凑打包到 `uGustA/B[0..uGustCount-1]`（通常只循环 1 次，无阵风时 0 次）；阵风采样只用于草与柔叶（花 / 蕨 / 灌木 / 芦苇，52m 内），乔木 / 藤 / 芭蕉 / 竹 / 树皮只读取包含阵风分量的全局 `uWindGust`；
-  4. 草地顶点着色器分级：近景（<42m）完整双波 + 局地阵风 + 双频摆动；中远景单波 + 单频；LOD1 稀疏草毯改用独立 `grassCardFar` 低成本材质（单波、无噪声 / 无阵风循环）；
-  5. 草毯 12→8 顶点（既有）、草簇叶片数 4–7、草簇总量 1.7 万 → 1.5 万、草毯 4.3 万 → 2.9 万（−15% 草实例，草浪覆盖由更大振幅与草毯保持）；
-  6. 反射贴图空闲兜底刷新从每 30 帧放宽到每 150 帧（2.5s），消除静止时每 0.5s 一次的反射重绘尖峰（避免与 16.67ms 预算叠加产生 p95 33ms 单帧掉帧）。
-- **注意**：本机为共享环境，宿主机后台任务（系统 Storage 进程、其他 Chrome、WorkBuddy 等）会使 GPU 时钟 / 调度波动 ±20–30%；重构过程中多次出现同一份代码在不同时刻测得 51–60 FPS 的情况。上表为最终源码在负载 5.3–5.7 时的一次完整运行；如在本机复测请以 `pnpm perf` 实时结果为准。
-
-## 十一、Performance HUD 与自动性能测试
-
-### Performance HUD（`F` 键 / `?perf=1`）
-
-右上角半透明面板，每 0.25s 刷新，展示：
-
-- **FPS**、**Frame Time**（帧间隔 EMA）、**CPU Update**（每帧 JS 更新耗时，进入 `pipeline.render` 之前）、**Render CPU**（Three.js 提交与渲染调用耗时）
-- **Draw Calls**、**Triangles**（整帧所有通道合计）
-- **GPU 耗时**（`EXT_disjoint_timer_query_webgl2`，打开面板时才启用；设备不支持时显示"设备不支持计时"）与**各通道耗时**（reflection / opaque / backdrop / effects / final）
-- **可见 / 已加载 Chunk**（含总数与待构建任务数）
-- **LOD 对象数 L0 / L1 / L2** 与 **LOD 区块数 L0 / L1 / L2**
-- **水体 / 瀑布件 / 粒子数**（3 水体、3 网格、6 瀑布件、约 1258 粒子）
-- **内存估算**（JS 堆 + 纹理 × 0.35MB + 几何体 × 0.06MB + 流式 Chunk 顶点 × 48B，并列出纹理/几何体/堆数值）
-- **风 / 天气**（当前目标天气、风力等级与有效风力、阵风包络、降雨量；主界面顶部同时有天气 + 风力胶囊与变色圆点）
-- **渲染分辨率与像素比**
-
-HUD 右下角的精简统计（FPS / DRAW / FOV）继续保留；小地图在 HUD 显示时更新。`window.__forest.getPerfStats()` 返回相同数据的 JSON 供脚本采样。
-
-### 自动性能测试
-
-```bash
-# 需要先启动 pnpm dev 或 pnpm preview
-pnpm perf                                   # 默认写入 docs/perf-results.json，每场景 4s
-node scripts/perf-test.mjs "http://localhost:4173/?dpr=1" --out docs/perf-results.json --seconds 4
-```
-
-测试场景（9 个）：`开阔草甸`、`森林密集区`、`河谷区域`、`瀑布水潭`、`原始丛林`、`快速旋转视角`、`连续移动加载`、`小雨河畔`（强制小雨）、`阵风森林`（持续阵风 + 强风）。结果文件包含设备信息、宿主机负载、每场景帧时间均值 / p95 / p99 / 最低 1% FPS、Draw Calls、三角形、CPU/GPU 耗时、GPU 通道明细、Chunk/LOD/粒子/内存。
-
----
-
-## 十二、环境音效接口（Audio Engine 2.0）
-
-`src/audio/audio.ts` 的 `AudioEngine` 为纯程序化 WebAudio（无外部音频文件），详见 6.6 节：L1 风 / 树叶底噪、L2 区域鸟种、L3 蟋蟀 / 蝉鸣 / 细昆虫、L4 随机自然事件、瀑布三层 + 河流 10 段 3D Panner、地形遮挡低通、雨声层与六类地表脚步。
-
-```ts
-import { AudioEngine, type AudioFrameInfo } from './audio/audio';
-const audio = new AudioEngine();
-await audio.start();                             // 必须在用户手势（点击）中调用，幂等
-audio.setTimeOfDay('dusk');                      // 清晨 / 正午 / 黄昏的鸟鸣、虫鸣、风
-audio.updateProximity(river, waterfall, t);      // 兼容旧接口（距离感）
-audio.update(dt, elapsed, info: AudioFrameInfo); // 主循环每帧调用：env 快照 + 听者位姿 + 玩家速度 / 涉水 / 区域
-audio.setMuted(true) / audio.toggleMute();
-audio.getState();                                // 诊断：各层增益、事件计数、最近鸟种 / 事件 / 地表、并发数、遮挡系数
-audio.getLevels();                               // { river, waterfall, wind, ... }
-audio.dispose();
-```
-
-- 浏览器要求音频上下文在用户手势后启动，因此音效在点击「进入森林」时自动初始化；`M` 或右上角喇叭按钮可静音；页面隐藏时自动挂起。
-- 所有持续层在 `start()` 中一次性建立；one-shot 事件使用预建声部池（one-shot 8 / 脚步 4 / 雨滴 4），每帧只做标量运算与少量 `setTargetAtTime`，不产生明显 CPU / GC 开销（实测 CPU Update 0.49–0.73ms 含全部音频更新）。
-
----
-
-## 十三、测试
-
-`scripts/smoke.mjs`（基于 `playwright-core`）当前 **33/33 项通过**（开发服务器与生产预览均通过），覆盖：
-
-- 场景加载与元素数量统计（树 1020、岩石 431、草 43800（草簇 1.48 万 + 草毯 2.9 万）、花 4080、蕨 1600、灌木 520、芦苇 863…）
-- 启动界面 / 时刻预览 / 进入森林 / HUD 显示 / 音频引擎启动
-- `W` 移动、`Shift + D` 疾行、滚轮 FOV、`1/2/3/T` 时刻切换、`M` 静音、`H` 隐藏 HUD、`R` 返回出生点
-- 区域识别与发现提示（古树圣地、飞瀑深潭）、古树树干碰撞阻挡
-- **Forest Streaming 加载 Chunk 并分配三级 LOD**
-- **Water Boundary 审计通过（水体问题 0、瀑布入岩 0、落点越界 0）**
-- **Water Debug Mode 默认关闭且可按 G 开关**
-- **Performance HUD 展示完整指标并可关闭**
-- **统一 Environment Controller 运行（风场 + 天气状态）**
-- **天气平滑切换 / 小雨雨丝 / 光照与雾响应**（B 键循环目标转为多云、`setWeather('rain', true)` 后雨量 / 湿度 / 雨丝可见性 / 太阳与雾 / HUD 胶囊 / 粒子数 2658 校验）
-- **阵风调度（V 键）驱动统一风场**
-- **分层 3D 空间音频运行**（`audio.getState()`：usingEnv、脚步数递增、地表类型与最近脚步、3 层瀑布 / 10 段河流 / 14 鸟种）
-- **草地风场重构**：`aGust / aFlex` 每叶独立参数已烘焙进流式合并网格（73 个 Mesh、约 108 万顶点、相位种类 ≥30、跨度 >0.8）
-- **局地阵风前沿**：手动触发后 `localGust` 包络渐起 → 峰值 → 衰减回到 0
-- **统一风力分级**：`setWind` 微风（strength < 0.36, level=breeze）与强风（> 0.78, level=strong）分级正确
-- 零控制台错误 / 零着色器与 WebGL 警告
-
-```bash
-pnpm dev
-node scripts/smoke.mjs
-# 或针对生产构建：
-pnpm build && pnpm preview
-node scripts/smoke.mjs "http://localhost:4173/?dpr=1"
-```
-
-测试会在 `screenshots/` 生成少量过程截图（非交付内容）。`pnpm build`（含 `tsc --noEmit` 严格类型检查）应无错误完成（当前产物 `dist/assets/index-*.js` 约 921KB，gzip 约 272KB）。
-
----
-
-## 十四、调试与扩展
-
-### 调试接口（`window.__forest`）
-
-```js
-__forest.getStats()                      // fps / 帧时间 / CPU 耗时 / calls / triangles / 位置 / 区域 / 分辨率
-__forest.getPerfStats()                  // Performance HUD 的完整快照（含 gpuPasses / lodChunks / streaming / memMB）
-__forest.setPerfPanel(true)              // 打开性能面板并启用 GPU 计时
-__forest.getWaterAudit()                 // { water: {...}, waterfall: {...} } 水体与瀑布审计结果
-__forest.setWaterDebug(true)             // Water Debug Mode（等同按 G）
-__forest.env                             // EnvironmentController 实例
-__forest.getEnv()                        // { weather:{cloudCover,rain,fog,wetness,dim,kind,target,transitioning,auto}, wind:{dirX,dirZ,angle,strength,base,gust,level,sway}, regionWind, fallsProximity, time }
-__forest.setWeather('rain', true)        // 立即 / 平滑切换天气；__forest.cycleWeather()、__forest.forceGust(0.9)、__forest.setWeatherAuto(false)
-__forest.setWind(0.2)                    // 临时固定基准风力（0.1 微风 / 0.5 和风 / 0.95 强风；传 null 恢复自动变化）
-__forest.forceLocalGust(1.0)             // 在镜头前草地生成一条局地阵风前沿（最多 3 条同时存在），getEnv().wind.localGust 可读其包络
-__forest.audio.getState()                // 分层音频诊断（各层增益 / 事件 / 脚步 / 遮挡 / 并发数）
-__forest.weatherFx                       // 雨丝粒子（particleCount = 1400）
-__forest.streaming.stats                 // 流式加载统计（chunks / lod / pendingBuilds / buildsTotal / lastBuildMs …）
-__forest.pipeline.frameStats             // 当前帧各通道 calls / triangles / CPU ms
-__forest.pipeline.gpuProfiler.getStats() // GPU 各通道 ms / ema / 支持与启用状态
-__forest.setTime('dusk', true)           // 立即切换时段
-__forest.lookAt(x, z, tx, tz, pitch)     // 传送到 (x,z) 并面向 (tx,tz)
-__forest.lookAtWithY(x, z, tx, ty, tz)   // 面向带高度的目标点
-__forest.setCameraPose(x, y, z, yaw, pitch)
-__forest.info                            // 各类实例数量统计
-__forest.scene / renderer / sky / pipeline / water / waterfall / streaming / forest / undergrowth / vines / atmosphere / controller / audio / hud / colliders
-```
-
-### 常见扩展方向
-
-- **新增树种**：在 `vegetation/trees.ts` 中新增几何构建函数并加入 `createTreeVariants`，同时在 `impostor.ts` 的变体列表中登记以自动进入 LOD2 图集。
-- **新增区域或生态**：在 `world/config.ts` 的 `biomeWeights` 与 `BIOME_INFO` 中增加区域，地形、植被散布、HUD 区域识别会自动接入。
-- **调整 LOD 距离**：修改 `world/streaming.ts` 顶部的 `LOD0_ENTER / LOD0_EXIT / LOD1_ENTER / LOD1_EXIT / LOD0_KEEP / LOD1_KEEP / LOD2_PRELOAD / LOD2_BUILD_MAX / LOD2_KEEP` 与 `CHUNK_SIZE`。
-- **新增水体**：在 `waterBounds.ts` 增加边界规则后，复用 `findShoreSpan` 生成带 `aShore/aDepth/aFoam` 的网格并加入 `water.audit()` 即可自动被审计与 Debug 模式覆盖。
-- **接入真实 HDR 贴图**：`sky.ts` 的环境贴图由烘焙天空 CubeMap 经 PMREM 生成，可替换为 `.hdr` 加载。
-
----
-
-## 十五、说明与已知限制
-
-- 项目**不包含任何外部模型、贴图、HDR 或音频文件**，所有内容均在本地程序化生成，离线即可运行（仅开发期需安装 npm 依赖）。
-- 需要 WebGL2 与半浮点渲染目标 / 浮点纹理线性过滤能力；极旧的集成显卡或关闭硬件加速的浏览器可能帧率下降或无法启动（可尝试 `?quality=low&dpr=1`）。
-- 画面为程序化风格化写实，远景树为 Impostor 卡片 + 雾融合，极近距离观察 LOD2 会看到卡片平面；LOD 过渡期间（0.32s）有轻微抖动溶解。
-- 水体边界在启动时一次性求解（约 0.3–0.6s 的加载时间），目前地形为静态高度场；若运行时修改地形需要重新生成水潭边界表。
-- 实测性能数据仅代表第九节列出的设备、分辨率与浏览器组合；其他硬件/浏览器请以本机 `pnpm perf` 或 `F` 面板实测为准。
-- **沉浸感 2.0 的已知限制**：
-  - 音频全部为程序化合成，且无头环境无法“试听”：各层增益与音色参数按经验设定并加了总线压缩器防削波，实际听感可能需要在真机上微调（windGain / rustleGain / rainGain / 瀑布与河段总线 / 脚步音量均为集中常量）。
-  - 小鸟连奏短句使用一次 ≤1s 的 `setTimeout`（带 dispose 保护）；其余事件均由 dt 调度器驱动。
-  - 雨丝仅做镜头环绕的雨线（无独立地面溅点粒子）；地面雨滴涟漪只在水面着色器中呈现。
-  - 草地 / 花 / 灌木 / 芭蕉 / 竹叶为性能考虑使用“简单湿润”片元路径（无逐片元透光与冠层明暗）；透光与冠层明暗保留在树冠叶片与针叶上。
-  - 崖壁改用 Lambert（贴图 + 顶点色已烘焙裂隙 / 湿润 / 苔藓）以换取约 1.5–2.5ms 的 GPU 余量，失去了 PBR 环境高光；巨石与近景树木树皮仍为 PBR。
-  - 水面绕流图在启动时一次性烘焙（59 块岩石）；若运行时增删岩石需重新生成。
-  - 天气自动调度使用确定性哈希随机器；`weatherAuto` 可关闭以固定天气。
-- **草地风场重构的说明**：
-  - 草 / 花 / 蕨 / 灌木 / 芦苇合并几何额外携带 `aGust` 与 `aFlex` 两个 vec4 顶点属性（约 108 万顶点 × 32B ≈ 34MB 显存，已计入内存估算口径之外），非草地材质不携带；
-  - 草叶“惯性 / 缓慢恢复”为无状态解析近似（恢复区包络 `rear` + 每片草 `recov` 阻尼正弦 + `resp` 相位滞后），并非逐顶点积分模拟；阵风结束后位移归零；
-  - 中远景（>42m）草地与 LOD1 稀疏草毯使用单波 + 单频简化风场；乔木不逐顶点采样局地阵风前沿（随含阵风分量的全局 `uWindGust` 起伏）；
-  - 草地仍是 8 顶点草毯卡片 + 立体草簇的混合表现，近距离仍可见卡片边缘；草簇单丛叶片数 4–7，草毯已降至 2.9 万张以换取性能余量；
-  - 局地阵风最多 3 条同时存在，生成位置固定在镜头前方 5–13m 附近（不是在整张地图上随机远距离生成）；`?wind=gust` / `V` 键 / `__forest.forceLocalGust()` 可手动触发。
+| **性能验证覆盖** | 仅在 1440×900 DPR 1、Headless Chrome 159、Intel Iris Plus Graphics 645 上实测 | 补测 Retina / DPR 1.35、Firefox / Safari、NVIDIA / AMD / Apple Silicon；调优自适应分辨率在 30–50 FPS 区间的降档策略（当前仅 `fpsSmooth < 31` 持续 2 秒才降档） |
+| **流式烘焙** | 最重 LOD0 Chunk 首次合并可能单帧 6–15ms，任务不可拆分 | 将重 Chunk 的合并拆分到多帧，或迁移到空闲时段 / Worker |
+| **音频调校** | 纯程序化 WebAudio，参数按经验设定；无头环境无法试听 | 在真机扬声器 / 耳机上人工试听并微调各层增益与音色 |
+| **天气与水体细节** | 雨丝为镜头环绕雨线，地面只有水面雨滴涟漪，无独立地面溅点粒子；水潭边界表与 59 块岩石绕流图在启动时一次性烘焙 | 增加地面雨滴溅点粒子；支持运行时修改地形 / 岩石后的边界表与绕流图重建 |
+| **草叶表现** | 8 顶点草毯卡片 + 立体草簇混合，近看仍可见卡片边缘；> 42m 与 LOD1 使用简化单波风场 | 在现有 GPU 预算内评估更细腻的草叶几何与更平滑的远近过渡 |
+| **交互与功能范围** | 仅桌面键鼠；无触屏虚拟摇杆、手柄、存档、多人、VR | 不在当前范围内；作为后续候选方向 |
+| **可选扩展** | — | 通过 `vegetation/trees.ts` + `impostor.ts` 增加树种；通过 `world/config.ts` 的 `biomeWeights` / `BIOME_INFO` 增加生态区；将天空环境贴图替换为 `.hdr`；调整 `streaming.ts` 顶部 LOD 距离常量 |
+
+### Known Limitations
+
+- 项目**不包含任何外部模型、贴图、HDR 或音频文件**，全部内容在本地程序化生成，离线可运行；极旧的集成显卡或关闭硬件加速的浏览器可能帧率下降或无法启动（可尝试 `?quality=low&dpr=1`）。
+- 画面为程序化风格化写实：远景树为 Impostor 卡片 + 雾融合，极近距离观察 LOD2 会看到卡片平面；LOD 过渡期间（0.32s）有轻微抖动溶解。
+- 地形为静态高度场；若运行时修改地形需要重新生成水潭边界表，运行时增删岩石需要重新烘焙绕流图。
+- 草地「惯性 / 缓慢恢复」为无状态解析近似（恢复区包络 `rear` + 每片草 `recov` 阻尼正弦 + `resp` 相位滞后），并非逐顶点积分模拟；局地阵风最多 3 条同时存在，生成位置在镜头前方 5–13m 附近；乔木 / 针叶不逐顶点采样局地阵风前沿，只读取含阵风分量的全局 `uWindGust`。
+- 音频全部为程序化合成，听感未经人工试听确认；小鸟连奏短句使用一次 ≤ 1s 的 `setTimeout`；地面雨滴溅点粒子尚未实现。
+- 实测性能数据仅代表 [Test Conditions](#test-conditions) 列出的设备、分辨率、浏览器与宿主机负载组合；其他硬件 / 浏览器请以本机 `pnpm perf` 或 `F` 面板实测为准。
 - 头戴显示、手柄、触屏虚拟摇杆、存档与多人联机不在当前范围内。
 
----
+## About and Credits
 
-**愿你在林间听见风，看见光。**
+**Primal Woods（幽林秘境）** 是一个以 **DeepSeek-V4.1-Flash-1214** 为核心测试模型的 3D 世界构建与工程实现能力探索实验项目，不是商业游戏，也不是官方 Benchmark。场景截图用于展示模型参与开发的最终成果，技术与性能章节用于说明测试覆盖的能力范围与仍需验证的边界。
+
+| | |
+| --- | --- |
+| **Model** | DeepSeek-V4.1-Flash-1214 · [Hugging Face 官方模型页](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214) |
+| **Project** | Primal Woods（幽林秘境）· [GitHub 源码](https://github.com/violet-evergarden/forest) · [Live Demo](https://violet-evergarden.github.io/forest/) |
+| **Built with** | Three.js、TypeScript、Vite、WebGL2 / GLSL、WebAudio |
+
+感谢 Three.js、Vite、TypeScript、pnpm 与 Playwright 开源社区，以及所有参与阶段验收与反馈的人。
+
+> **From Code to a Living World.**
+>
+> 愿你在林间听见风，看见光。
