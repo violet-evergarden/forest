@@ -1,0 +1,842 @@
+{
+  "timestamp": "2026-12-27T14:10:01.909Z",
+  "url": "http://localhost:5173/?dpr=1",
+  "viewport": "1440x900",
+  "deviceScaleFactor": 1,
+  "device": {
+    "renderer": "ANGLE (Intel, ANGLE Metal Renderer: Intel(R) Iris(TM) Plus Graphics 645, Unspecified Version)",
+    "timerQuery": true,
+    "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36"
+  },
+  "hostLoadAvg1m": {
+    "start": 5.29,
+    "end": 5.69
+  },
+  "secondsPerScene": 4,
+  "results": [
+    {
+      "scene": "开阔草甸",
+      "frames": 241,
+      "fps": 60.2,
+      "frameMsAvg": 16.6,
+      "frameMsP95": 16.7,
+      "frameMsP99": 16.8,
+      "low1Fps": 59.5,
+      "maxMs": 16.8,
+      "calls": 162,
+      "triangles": 831922,
+      "pixelRatio": 1,
+      "cpuMsAvg": 0.77,
+      "gpuMsAvg": 13.24,
+      "chunksVisible": 41,
+      "chunksLoaded": 42,
+      "lod": {
+        "lod0": 39,
+        "lod1": 212,
+        "lod2": 490
+      },
+      "waterBodies": 3,
+      "particles": 1258,
+      "memMB": 270.73,
+      "region": "meadow",
+      "gpuPasses": {
+        "supported": true,
+        "enabled": true,
+        "totalMs": 13.238,
+        "passes": {
+          "opaque": {
+            "ms": 10.998,
+            "ema": 11.109
+          },
+          "backdrop": {
+            "ms": 0.552,
+            "ema": 0.552
+          },
+          "effects": {
+            "ms": 0.154,
+            "ema": 0.16
+          },
+          "final": {
+            "ms": 1.41,
+            "ema": 1.417
+          }
+        }
+      },
+      "passes": {
+        "opaque": {
+          "calls": 151,
+          "triangles": 817936,
+          "ms": 8.2
+        },
+        "backdrop": {
+          "calls": 1,
+          "triangles": 2,
+          "ms": 0.1
+        },
+        "effects": {
+          "calls": 9,
+          "triangles": 13982,
+          "ms": 0.5
+        },
+        "final": {
+          "calls": 1,
+          "triangles": 2,
+          "ms": 0
+        }
+      },
+      "env": {
+        "weather": "sunny",
+        "rain": 0,
+        "wetness": 0,
+        "windStrength": 0.65,
+        "windGust": 0.24,
+        "localGust": 0.29,
+        "windLevel": "normal",
+        "cameraY": 5.99,
+        "z": 144
+      },
+      "audio": {
+        "steps": 0,
+        "activeVoices": 0,
+        "birds": 1,
+        "events": 0,
+        "race": 0,
+        "region": "meadow",
+        "ground": "grass"
+      }
+    },
+    {
+      "scene": "森林密集区",
+      "frames": 241,
+      "fps": 60.2,
+      "frameMsAvg": 16.62,
+      "frameMsP95": 16.8,
+      "frameMsP99": 16.8,
+      "low1Fps": 59.5,
+      "maxMs": 16.8,
+      "calls": 123,
+      "triangles": 760652,
+      "pixelRatio": 1,
+      "cpuMsAvg": 0.75,
+      "gpuMsAvg": 12.53,
+      "chunksVisible": 32,
+      "chunksLoaded": 34,
+      "lod": {
+        "lod0": 167,
+        "lod1": 190,
+        "lod2": 207
+      },
+      "waterBodies": 3,
+      "particles": 1258,
+      "memMB": 288.46,
+      "region": "deep",
+      "gpuPasses": {
+        "supported": true,
+        "enabled": true,
+        "totalMs": 12.528,
+        "passes": {
+          "opaque": {
+            "ms": 10.384,
+            "ema": 10.505
+          },
+          "backdrop": {
+            "ms": 0.527,
+            "ema": 0.531
+          },
+          "effects": {
+            "ms": 0.109,
+            "ema": 0.11
+          },
+          "final": {
+            "ms": 1.379,
+            "ema": 1.382
+          }
+        }
+      },
+      "passes": {
+        "opaque": {
+          "calls": 117,
+          "triangles": 754352,
+          "ms": 6.4
+        },
+        "backdrop": {
+          "calls": 1,
+          "triangles": 2,
+          "ms": 0.1
+        },
+        "effects": {
+          "calls": 4,
+          "triangles": 6296,
+          "ms": 0.4
+        },
+        "final": {
+          "calls": 1,
+          "triangles": 2,
+          "ms": 0.1
+        }
+      },
+      "env": {
+        "weather": "sunny",
+        "rain": 0,
+        "wetness": 0,
+        "windStrength": 0.69,
+        "windGust": 0.93,
+        "localGust": 1.09,
+        "windLevel": "gust",
+        "cameraY": 8.53,
+        "z": -24
+      },
+      "audio": {
+        "steps": 0,
+        "activeVoices": 0,
+        "birds": 4,
+        "events": 1,
+        "race": 0,
+        "region": "deep",
+        "ground": "grass"
+      }
+    },
+    {
+      "scene": "河谷区域",
+      "frames": 241,
+      "fps": 60.1,
+      "frameMsAvg": 16.63,
+      "frameMsP95": 16.7,
+      "frameMsP99": 16.8,
+      "low1Fps": 59.5,
+      "maxMs": 16.8,
+      "calls": 86,
+      "triangles": 682624,
+      "pixelRatio": 1,
+      "cpuMsAvg": 0.45,
+      "gpuMsAvg": 10.6,
+      "chunksVisible": 25,
+      "chunksLoaded": 29,
+      "lod": {
+        "lod0": 39,
+        "lod1": 231,
+        "lod2": 115
+      },
+      "waterBodies": 3,
+      "particles": 1258,
+      "memMB": 277.06,
+      "region": "meadow",
+      "gpuPasses": {
+        "supported": true,
+        "enabled": true,
+        "totalMs": 10.602,
+        "passes": {
+          "opaque": {
+            "ms": 8.706,
+            "ema": 8.521
+          },
+          "backdrop": {
+            "ms": 0.534,
+            "ema": 0.517
+          },
+          "effects": {
+            "ms": 0.661,
+            "ema": 0.654
+          },
+          "final": {
+            "ms": 0.906,
+            "ema": 0.91
+          }
+        }
+      },
+      "passes": {
+        "opaque": {
+          "calls": 80,
+          "triangles": 676324,
+          "ms": 2.7
+        },
+        "backdrop": {
+          "calls": 1,
+          "triangles": 2,
+          "ms": 0
+        },
+        "effects": {
+          "calls": 4,
+          "triangles": 6296,
+          "ms": 0.2
+        },
+        "final": {
+          "calls": 1,
+          "triangles": 2,
+          "ms": 0
+        }
+      },
+      "env": {
+        "weather": "sunny",
+        "rain": 0,
+        "wetness": 0,
+        "windStrength": 0.67,
+        "windGust": 0.6,
+        "localGust": 0.71,
+        "windLevel": "normal",
+        "cameraY": 6.74,
+        "z": 130
+      },
+      "audio": {
+        "steps": 0,
+        "activeVoices": 1,
+        "birds": 7,
+        "events": 1,
+        "race": 0,
+        "region": "meadow",
+        "ground": "grass"
+      }
+    },
+    {
+      "scene": "瀑布水潭",
+      "frames": 241,
+      "fps": 60.1,
+      "frameMsAvg": 16.63,
+      "frameMsP95": 16.7,
+      "frameMsP99": 16.8,
+      "low1Fps": 59.5,
+      "maxMs": 16.8,
+      "calls": 112,
+      "triangles": 499610,
+      "pixelRatio": 1,
+      "cpuMsAvg": 0.59,
+      "gpuMsAvg": 10.97,
+      "chunksVisible": 26,
+      "chunksLoaded": 27,
+      "lod": {
+        "lod0": 48,
+        "lod1": 330,
+        "lod2": 68
+      },
+      "waterBodies": 3,
+      "particles": 1258,
+      "memMB": 261.63,
+      "region": "deep",
+      "gpuPasses": {
+        "supported": true,
+        "enabled": true,
+        "totalMs": 10.972,
+        "passes": {
+          "opaque": {
+            "ms": 7.086,
+            "ema": 7.028
+          },
+          "backdrop": {
+            "ms": 0.471,
+            "ema": 0.474
+          },
+          "effects": {
+            "ms": 2.542,
+            "ema": 2.587
+          },
+          "final": {
+            "ms": 0.882,
+            "ema": 0.883
+          }
+        }
+      },
+      "passes": {
+        "opaque": {
+          "calls": 96,
+          "triangles": 484350,
+          "ms": 4.3
+        },
+        "backdrop": {
+          "calls": 1,
+          "triangles": 2,
+          "ms": 0
+        },
+        "effects": {
+          "calls": 14,
+          "triangles": 15256,
+          "ms": 0.5
+        },
+        "final": {
+          "calls": 1,
+          "triangles": 2,
+          "ms": 0
+        }
+      },
+      "env": {
+        "weather": "sunny",
+        "rain": 0,
+        "wetness": 0,
+        "windStrength": 0.68,
+        "windGust": 0.54,
+        "localGust": 0.64,
+        "windLevel": "gust",
+        "cameraY": 9.22,
+        "z": -102
+      },
+      "audio": {
+        "steps": 0,
+        "activeVoices": 0,
+        "birds": 10,
+        "events": 2,
+        "race": 0,
+        "region": "deep",
+        "ground": "grass"
+      }
+    },
+    {
+      "scene": "原始丛林",
+      "frames": 241,
+      "fps": 60,
+      "frameMsAvg": 16.67,
+      "frameMsP95": 16.7,
+      "frameMsP99": 16.8,
+      "low1Fps": 59.5,
+      "maxMs": 16.8,
+      "calls": 104,
+      "triangles": 804006,
+      "pixelRatio": 1,
+      "cpuMsAvg": 0.54,
+      "gpuMsAvg": 13.54,
+      "chunksVisible": 27,
+      "chunksLoaded": 28,
+      "lod": {
+        "lod0": 166,
+        "lod1": 154,
+        "lod2": 148
+      },
+      "waterBodies": 3,
+      "particles": 1258,
+      "memMB": 295.22,
+      "region": "jungle",
+      "gpuPasses": {
+        "supported": true,
+        "enabled": true,
+        "totalMs": 13.54,
+        "passes": {
+          "opaque": {
+            "ms": 11.186,
+            "ema": 11.298
+          },
+          "backdrop": {
+            "ms": 0.51,
+            "ema": 0.525
+          },
+          "effects": {
+            "ms": 0.819,
+            "ema": 0.822
+          },
+          "final": {
+            "ms": 0.893,
+            "ema": 0.895
+          }
+        }
+      },
+      "passes": {
+        "opaque": {
+          "calls": 98,
+          "triangles": 797706,
+          "ms": 4.7
+        },
+        "backdrop": {
+          "calls": 1,
+          "triangles": 2,
+          "ms": 0
+        },
+        "effects": {
+          "calls": 4,
+          "triangles": 6296,
+          "ms": 0.4
+        },
+        "final": {
+          "calls": 1,
+          "triangles": 2,
+          "ms": 0
+        }
+      },
+      "env": {
+        "weather": "sunny",
+        "rain": 0,
+        "wetness": 0,
+        "windStrength": 1.34,
+        "windGust": 0.81,
+        "localGust": 0.72,
+        "windLevel": "gust",
+        "cameraY": 5.54,
+        "z": 30
+      },
+      "audio": {
+        "steps": 0,
+        "activeVoices": 0,
+        "birds": 13,
+        "events": 3,
+        "race": 0,
+        "region": "jungle",
+        "ground": "grass"
+      }
+    },
+    {
+      "scene": "快速旋转视角",
+      "frames": 241,
+      "fps": 60.2,
+      "frameMsAvg": 16.62,
+      "frameMsP95": 16.8,
+      "frameMsP99": 16.8,
+      "low1Fps": 59.5,
+      "maxMs": 16.8,
+      "calls": 116,
+      "triangles": 786537,
+      "pixelRatio": 1,
+      "cpuMsAvg": 0.61,
+      "gpuMsAvg": 11.5,
+      "chunksVisible": 30,
+      "chunksLoaded": 32,
+      "lod": {
+        "lod0": 39,
+        "lod1": 212,
+        "lod2": 264
+      },
+      "waterBodies": 3,
+      "particles": 1258,
+      "memMB": 283.15,
+      "region": "meadow",
+      "gpuPasses": {
+        "supported": true,
+        "enabled": true,
+        "totalMs": 11.502,
+        "passes": {
+          "opaque": {
+            "ms": 9.911,
+            "ema": 9.64
+          },
+          "backdrop": {
+            "ms": 0.498,
+            "ema": 0.508
+          },
+          "effects": {
+            "ms": 0.111,
+            "ema": 0.12
+          },
+          "final": {
+            "ms": 1.407,
+            "ema": 1.233
+          }
+        }
+      },
+      "passes": {
+        "opaque": {
+          "calls": 110,
+          "triangles": 780237,
+          "ms": 3.4
+        },
+        "backdrop": {
+          "calls": 1,
+          "triangles": 2,
+          "ms": 0.1
+        },
+        "effects": {
+          "calls": 4,
+          "triangles": 6296,
+          "ms": 0.1
+        },
+        "final": {
+          "calls": 1,
+          "triangles": 2,
+          "ms": 0.1
+        }
+      },
+      "env": {
+        "weather": "sunny",
+        "rain": 0,
+        "wetness": 0,
+        "windStrength": 0.62,
+        "windGust": 0.94,
+        "localGust": 1.1,
+        "windLevel": "normal",
+        "cameraY": 5.99,
+        "z": 144
+      },
+      "audio": {
+        "steps": 0,
+        "activeVoices": 0,
+        "birds": 17,
+        "events": 4,
+        "race": 0,
+        "region": "meadow",
+        "ground": "grass"
+      }
+    },
+    {
+      "scene": "连续移动加载",
+      "frames": 241,
+      "fps": 60.2,
+      "frameMsAvg": 16.61,
+      "frameMsP95": 16.7,
+      "frameMsP99": 16.8,
+      "low1Fps": 59.5,
+      "maxMs": 16.8,
+      "calls": 164,
+      "triangles": 640783,
+      "pixelRatio": 1,
+      "cpuMsAvg": 0.69,
+      "gpuMsAvg": 11.54,
+      "chunksVisible": 38,
+      "chunksLoaded": 40,
+      "lod": {
+        "lod0": 32,
+        "lod1": 275,
+        "lod2": 374
+      },
+      "waterBodies": 3,
+      "particles": 1258,
+      "memMB": 298.37,
+      "region": "river",
+      "gpuPasses": {
+        "supported": true,
+        "enabled": true,
+        "totalMs": 11.539,
+        "passes": {
+          "opaque": {
+            "ms": 7.328,
+            "ema": 7.465
+          },
+          "backdrop": {
+            "ms": 0.464,
+            "ema": 0.477
+          },
+          "effects": {
+            "ms": 1.215,
+            "ema": 1.236
+          },
+          "final": {
+            "ms": 0.896,
+            "ema": 0.894
+          },
+          "reflection": {
+            "ms": 1.502,
+            "ema": 1.467
+          }
+        }
+      },
+      "passes": {
+        "opaque": {
+          "calls": 153,
+          "triangles": 626797,
+          "ms": 4
+        },
+        "backdrop": {
+          "calls": 1,
+          "triangles": 2,
+          "ms": 0.1
+        },
+        "effects": {
+          "calls": 9,
+          "triangles": 13982,
+          "ms": 0.3
+        },
+        "final": {
+          "calls": 1,
+          "triangles": 2,
+          "ms": 0
+        }
+      },
+      "env": {
+        "weather": "sunny",
+        "rain": 0,
+        "wetness": 0,
+        "windStrength": 0.55,
+        "windGust": 0.4,
+        "localGust": 0.47,
+        "windLevel": "normal",
+        "cameraY": 4.72,
+        "z": 104.04
+      },
+      "audio": {
+        "steps": 0,
+        "activeVoices": 1,
+        "birds": 22,
+        "events": 5,
+        "race": 0,
+        "region": "river",
+        "ground": "grass"
+      }
+    },
+    {
+      "scene": "小雨河畔",
+      "frames": 241,
+      "fps": 60.2,
+      "frameMsAvg": 16.6,
+      "frameMsP95": 16.7,
+      "frameMsP99": 16.8,
+      "low1Fps": 59.5,
+      "maxMs": 16.8,
+      "calls": 86,
+      "triangles": 685276,
+      "pixelRatio": 1,
+      "cpuMsAvg": 0.58,
+      "gpuMsAvg": 10.22,
+      "chunksVisible": 25,
+      "chunksLoaded": 29,
+      "lod": {
+        "lod0": 39,
+        "lod1": 231,
+        "lod2": 115
+      },
+      "waterBodies": 3,
+      "particles": 2658,
+      "memMB": 284.98,
+      "region": "meadow",
+      "gpuPasses": {
+        "supported": true,
+        "enabled": true,
+        "totalMs": 10.224,
+        "passes": {
+          "opaque": {
+            "ms": 7.909,
+            "ema": 7.963
+          },
+          "backdrop": {
+            "ms": 0.477,
+            "ema": 0.487
+          },
+          "effects": {
+            "ms": 0.864,
+            "ema": 0.876
+          },
+          "final": {
+            "ms": 0.918,
+            "ema": 0.897
+          }
+        }
+      },
+      "passes": {
+        "opaque": {
+          "calls": 80,
+          "triangles": 676324,
+          "ms": 3.7
+        },
+        "backdrop": {
+          "calls": 1,
+          "triangles": 2,
+          "ms": 0.1
+        },
+        "effects": {
+          "calls": 4,
+          "triangles": 8948,
+          "ms": 0.2
+        },
+        "final": {
+          "calls": 1,
+          "triangles": 2,
+          "ms": 0.1
+        }
+      },
+      "env": {
+        "weather": "rain",
+        "rain": 1,
+        "wetness": 0.95,
+        "windStrength": 0.61,
+        "windGust": 0.03,
+        "localGust": 0.03,
+        "windLevel": "normal",
+        "cameraY": 6.74,
+        "z": 130
+      },
+      "audio": {
+        "steps": 0,
+        "activeVoices": 0,
+        "birds": 22,
+        "events": 6,
+        "race": 1,
+        "region": "meadow",
+        "ground": "grass"
+      }
+    },
+    {
+      "scene": "阵风森林",
+      "frames": 241,
+      "fps": 60.2,
+      "frameMsAvg": 16.61,
+      "frameMsP95": 16.7,
+      "frameMsP99": 16.8,
+      "low1Fps": 59.5,
+      "maxMs": 16.8,
+      "calls": 123,
+      "triangles": 760652,
+      "pixelRatio": 1,
+      "cpuMsAvg": 0.52,
+      "gpuMsAvg": 13.08,
+      "chunksVisible": 32,
+      "chunksLoaded": 34,
+      "lod": {
+        "lod0": 167,
+        "lod1": 190,
+        "lod2": 207
+      },
+      "waterBodies": 3,
+      "particles": 1258,
+      "memMB": 294.14,
+      "region": "deep",
+      "gpuPasses": {
+        "supported": true,
+        "enabled": true,
+        "totalMs": 13.081,
+        "passes": {
+          "opaque": {
+            "ms": 10.88,
+            "ema": 11.051
+          },
+          "backdrop": {
+            "ms": 0.511,
+            "ema": 0.534
+          },
+          "effects": {
+            "ms": 0.109,
+            "ema": 0.111
+          },
+          "final": {
+            "ms": 1.395,
+            "ema": 1.386
+          }
+        }
+      },
+      "passes": {
+        "opaque": {
+          "calls": 117,
+          "triangles": 754352,
+          "ms": 4.7
+        },
+        "backdrop": {
+          "calls": 1,
+          "triangles": 2,
+          "ms": 0.1
+        },
+        "effects": {
+          "calls": 4,
+          "triangles": 6296,
+          "ms": 0.3
+        },
+        "final": {
+          "calls": 1,
+          "triangles": 2,
+          "ms": 0
+        }
+      },
+      "env": {
+        "weather": "sunny",
+        "rain": 0,
+        "wetness": 0.76,
+        "windStrength": 1.39,
+        "windGust": 0.89,
+        "localGust": 1,
+        "windLevel": "gust",
+        "cameraY": 8.53,
+        "z": -24
+      },
+      "audio": {
+        "steps": 0,
+        "activeVoices": 1,
+        "birds": 23,
+        "events": 7,
+        "race": 0,
+        "region": "deep",
+        "ground": "grass"
+      }
+    }
+  ],
+  "errors": []
+}

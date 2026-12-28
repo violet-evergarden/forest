@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="theme-color" content="#0b1a14" />
+    <meta name="description" content="幽林秘境 Primal Woods — 可自由探索的沉浸式 3D 原始森林生态世界" />
+    <title>幽林秘境 · Primal Woods</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e2019'/%3E%3Cpath d='M32 9c-10 9-16 18-16 27 0 9 7 16 16 19 9-3 16-10 16-19 0-9-6-18-16-27z' fill='%23b9d47a'/%3E%3Cpath d='M32 14v36M32 25l8-6M32 33l-8-6M32 40l7-5' stroke='%230e2019' stroke-width='2.6' stroke-linecap='round' fill='none'/%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene" tabindex="0" aria-label="3D 原始森林探索场景"></canvas>
+      <div id="cinema-bars" aria-hidden="true"></div>
+
+      <!-- 加载界面 -->
+      <section id="loading" aria-live="polite">
+        <div class="load-glow"></div>
+        <div class="load-inner">
+          <div class="load-mark">
+            <svg viewBox="0 0 64 64" width="46" height="46" aria-hidden="true">
+              <path d="M32 4C19 16 11 27 11 38c0 11 9 19 21 22 12-3 21-11 21-22C53 27 45 16 32 4z" fill="none" stroke="currentColor" stroke-width="2.2" />
+              <path d="M32 12v40M32 25l9-7M32 34l-9-7M32 43l8-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+            </svg>
+          </div>
+          <div class="load-eyebrow">IMMERSIVE PRIMAL FOREST · 3D ECOSYSTEM</div>
+          <h1 class="load-title">幽林秘境</h1>
+          <div class="load-sub">PRIMAL WOODS</div>
+          <div class="load-bar-wrap">
+            <div class="load-bar"><div id="load-progress" class="load-bar-fill"></div></div>
+            <div class="load-meta"><span id="load-stage">正在唤醒森林…</span><span id="load-percent">0%</span></div>
+          </div>
+          <div class="load-tip" id="load-tip">清晨的薄雾正沿着河谷漫上来。</div>
+        </div>
+      </section>
+
+      <!-- 开始 / 暂停界面（背景是实时渲染的森林） -->
+      <section id="start" class="overlay hidden" aria-label="开始探索">
+        <div class="start-scrim"></div>
+        <div class="start-panel">
+          <div class="eyebrow" id="start-eyebrow">IMMERSIVE PRIMAL FOREST · 3D ECOSYSTEM</div>
+          <h1 class="hero-title" id="start-title">幽林秘境</h1>
+          <div class="hero-sub">PRIMAL WOODS <span class="dot">·</span> 原始森林生态世界</div>
+          <p class="hero-lead" id="start-lead">
+            晨雾从山谷升起，阳光穿过千年古树的枝桠，落在蜿蜒的溪水上。沿着河岸、密林与藤蔓深处走去，寻找瀑布、竹海与巨树下的幽深树洞。
+          </p>
+
+          <div class="start-section-label"><span>选择光影时刻</span><i></i></div>
+          <div class="time-picker" id="start-time-picker" role="group" aria-label="选择光照氛围">
+            <button type="button" class="time-card" data-time="dawn">
+              <span class="time-icon">☀</span>
+              <span class="time-body"><span class="time-name">清晨 <em>Dawn</em></span><span class="time-hint">金色晨光穿过薄雾与林冠</span></span>
+            </button>
+            <button type="button" class="time-card" data-time="noon">
+              <span class="time-icon">◉</span>
+              <span class="time-body"><span class="time-name">正午 <em>Noon</em></span><span class="time-hint">明亮通透，树影清晰而短促</span></span>
+            </button>
+            <button type="button" class="time-card" data-time="dusk">
+              <span class="time-icon">☾</span>
+              <span class="time-body"><span class="time-name">黄昏 <em>Dusk</em></span><span class="time-hint">暮色染红山谷，萤火在林间亮起</span></span>
+            </button>
+          </div>
+
+          <div class="start-actions">
+            <button type="button" id="btn-enter" class="btn-enter">
+              <span id="btn-enter-label">进入森林</span>
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </button>
+            <div class="start-note" id="start-note">点击后锁定鼠标 · 按 <kbd>ESC</kbd> 可随时释放并暂停</div>
+          </div>
+
+          <div class="controls-grid" aria-label="操作说明">
+            <div><span class="keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span><span>移动</span></div>
+            <div><span class="keys"><kbd>鼠标</kbd></span><span>环顾四周</span></div>
+            <div><span class="keys"><kbd>Shift</kbd></span><span>疾行</span></div>
+            <div><span class="keys"><kbd>Space</kbd></span><span>跳跃</span></div>
+            <div><span class="keys"><kbd>滚轮</kbd></span><span>调整视野 FOV</span></div>
+            <div><span class="keys"><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd><kbd>T</kbd></span><span>切换时刻</span></div>
+            <div><span class="keys"><kbd>M</kbd></span><span>环境音效</span></div>
+            <div><span class="keys"><kbd>H</kbd></span><span>隐藏界面</span></div>
+          </div>
+        </div>
+        <div class="start-footer">
+          <span>程序化生成 · Three.js · WebGL2 · GLSL</span>
+          <span>7 大生态区域 · 古树 · 飞瀑 · 河流 · 丛林</span>
+        </div>
+      </section>
+
+      <!-- 探索 HUD -->
+      <section id="hud" class="hidden" aria-label="探索界面">
+        <div class="env-pill" id="env-pill" aria-live="polite">
+          <span class="env-w-icon" id="env-weather-icon">☀</span>
+          <span id="env-weather">晴朗</span>
+          <span class="env-sep">·</span>
+          <span class="env-wind-dot" id="env-wind-dot"></span>
+          <span id="env-wind">和风</span>
+        </div>
+        <div class="hud-top-left">
+          <div class="brand">
+            <span class="brand-mark">
+              <svg viewBox="0 0 64 64" width="22" height="22" aria-hidden="true"><path d="M32 4C19 16 11 27 11 38c0 11 9 19 21 22 12-3 21-11 21-22C53 27 45 16 32 4z" fill="none" stroke="currentColor" stroke-width="3" /><path d="M32 12v40M32 25l9-7M32 34l-9-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" /></svg>
+            </span>
+            <span class="brand-text"><span class="brand-name">幽林秘境</span><span class="brand-sub">PRIMAL WOODS</span></span>
+          </div>
+          <div class="region-card" id="region-card">
+            <div class="region-eyebrow">当前区域 <span class="sep">/</span> <span id="region-en">Sunlit Meadow</span></div>
+            <div class="region-name" id="region-name">外围草甸</div>
+            <div class="region-desc" id="region-desc">开阔草地与稀疏林木，风把野花吹成波浪</div>
+          </div>
+        </div>
+
+        <div class="hud-top-right">
+          <div class="time-seg" id="hud-time-picker" role="group" aria-label="光照时刻">
+            <button type="button" data-time="dawn" title="清晨 (1)"><span>☀</span>清晨</button>
+            <button type="button" data-time="noon" title="正午 (2)"><span>◉</span>正午</button>
+            <button type="button" data-time="dusk" title="黄昏 (3)"><span>☾</span>黄昏</button>
+          </div>
+          <button type="button" class="icon-btn" id="btn-audio" title="环境音效 (M)" aria-label="切换环境音效">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" /><path id="audio-wave" d="M16 8.5c1.4 1 1.4 6 0 7M18.6 6c2.8 2.2 2.8 9.8 0 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" /></svg>
+          </button>
+          <button type="button" class="icon-btn" id="btn-help" title="操作说明" aria-label="操作说明">?</button>
+        </div>
+
+        <div class="crosshair" id="crosshair" aria-hidden="true"></div>
+
+        <div class="compass" id="compass" aria-hidden="true">
+          <span class="compass-dir" id="compass-dir">N</span>
+          <span class="compass-deg" id="compass-deg">000°</span>
+        </div>
+
+        <div class="hud-bottom-left">
+          <div class="minimap-wrap">
+            <canvas id="minimap" width="208" height="208"></canvas>
+            <div class="minimap-north">N</div>
+            <div class="minimap-coords"><span id="coords">34 · 142</span></div>
+            <div class="minimap-legend"><i class="lg-tree"></i>古树 <i class="lg-fall"></i>瀑布 <i class="lg-cave"></i>岩洞</div>
+          </div>
+        </div>
+
+        <div class="hud-bottom-center">
+          <div class="hint-bar" id="hint-bar">
+            <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 移动</span>
+            <span><kbd>Shift</kbd> 疾行</span>
+            <span><kbd>Space</kbd> 跳跃</span>
+            <span><kbd>滚轮</kbd> 视野</span>
+            <span><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> 时刻</span>
+            <span><kbd>M</kbd> 声音</span>
+            <span><kbd>H</kbd> 隐藏界面</span>
+          </div>
+        </div>
+
+        <div class="hud-bottom-right">
+          <div class="stat-line"><span id="stat-fps">60</span><small>FPS</small></div>
+          <div class="stat-line"><span id="stat-draw">0</span><small>DRAW</small></div>
+          <div class="stat-line"><span id="stat-fov">67°</span><small>FOV</small></div>
+        </div>
+
+        <div class="perf-panel hidden" id="perf-panel" aria-label="性能监控面板">
+          <div class="perf-head"><span>PERFORMANCE · 性能监控</span><span class="perf-key">F 切换</span></div>
+          <div class="perf-row"><span>FPS</span><b id="perf-fps">–</b></div>
+          <div class="perf-row"><span>Frame Time</span><b id="perf-frame">–</b></div>
+          <div class="perf-row"><span>CPU Update</span><b id="perf-cpu">–</b></div>
+          <div class="perf-row"><span>Render CPU</span><b id="perf-render">–</b></div>
+          <div class="perf-row"><span>Draw Calls</span><b id="perf-calls">–</b></div>
+          <div class="perf-row"><span>Triangles</span><b id="perf-tris">–</b></div>
+          <div class="perf-row"><span>GPU 耗时</span><b id="perf-gpu">–</b></div>
+          <div class="perf-row wrap"><span>GPU 通道</span><b id="perf-passes">–</b></div>
+          <div class="perf-row"><span>可见 / 已加载 Chunk</span><b id="perf-chunks">–</b></div>
+          <div class="perf-row"><span>LOD 对象 L0/L1/L2</span><b id="perf-lod">–</b></div>
+          <div class="perf-row"><span>LOD 区块 L0/L1/L2</span><b id="perf-lodc">–</b></div>
+          <div class="perf-row"><span>水体 / 瀑布 / 粒子</span><b id="perf-water">–</b></div>
+          <div class="perf-row"><span>内存估算</span><b id="perf-mem">–</b></div>
+          <div class="perf-row"><span>风 / 天气</span><b id="perf-env">–</b></div>
+          <div class="perf-row"><span>渲染分辨率</span><b id="perf-res">–</b></div>
+        </div>
+
+        <div class="help-panel hidden" id="help-panel">
+          <div class="help-head"><span>探索指南</span><button type="button" id="btn-help-close" aria-label="关闭">×</button></div>
+          <div class="help-grid">
+            <div><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></div><div>移动</div>
+            <div><kbd>鼠标</kbd></div><div>环顾四周（点击画面锁定鼠标）</div>
+            <div><kbd>Shift</kbd></div><div>疾行</div>
+            <div><kbd>Space</kbd></div><div>跳跃</div>
+            <div><kbd>滚轮</kbd></div><div>缩放视野（42°–86°）</div>
+            <div><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> / <kbd>T</kbd></div><div>清晨 / 正午 / 黄昏，或循环切换</div>
+            <div><kbd>M</kbd></div><div>开启 / 静音环境音效</div>
+            <div><kbd>H</kbd></div><div>隐藏 / 显示探索界面</div>
+            <div><kbd>F</kbd></div><div>性能监控面板（FPS / 帧时间 / CPU / GPU / Draw Calls / Chunk / LOD）</div>
+            <div><kbd>G</kbd></div><div>Water Debug Mode（水体网格、边界、法线与穿模检测）</div>
+            <div><kbd>B</kbd></div><div>切换天气：晴朗 → 多云 → 轻雾 → 小雨（平滑过渡）</div>
+            <div><kbd>V</kbd></div><div>召唤一阵强风（阵风掠过草地与树冠）</div>
+            <div><kbd>R</kbd></div><div>回到初始草甸</div>
+            <div><kbd>ESC</kbd></div><div>释放鼠标并暂停</div>
+          </div>
+          <p class="help-note">沿着河流向西北深入，可以抵达飞瀑深潭；古树在草甸西侧，原始丛林藏在东侧，山谷岩洞位于西北群山之间。靠近瀑布时水雾与彩虹会更加清晰。</p>
+        </div>
+      </section>
+
+      <div id="toast" aria-live="polite"></div>
+      <div id="fatal" class="hidden"></div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

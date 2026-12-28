@@ -1,0 +1,28 @@
+{
+  "name": "primal-woods",
+  "private": true,
+  "version": "1.0.0",
+  "description": "沉浸式 3D 原始森林生态世界 — Three.js + TypeScript + Vite",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host",
+    "typecheck": "tsc --noEmit",
+    "smoke": "node scripts/smoke.mjs",
+    "perf": "node scripts/perf-test.mjs",
+    "perf:baseline": "node scripts/perf-test.mjs --out docs/perf-results.json --seconds 4"
+  },
+  "dependencies": {
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.188.0",
+    "playwright-core": "^1.66.1",
+    "typescript": "^5.7.3",
+    "vite": "^6.0.7"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
